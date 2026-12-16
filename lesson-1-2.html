@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 1-2 Git &amp; GitHub Workflow — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 1-2 Git &amp; GitHub Workflow</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html" aria-current="page"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 1-2</p><h1 id="git--github-workflow">Git &amp; GitHub Workflow</h1>
+<p>Version control records changes to project files and supports synchronization between local and remote repositories. This lesson explains what Save, Stage, Commit, Push, and Pull do, using VS Code interface references. Lab 2 applies the publishing workflow to the supplied website.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Distinguish saving, staging, committing, pushing, and pulling.</li>
+<li>Explain why a diff is reviewed before a commit.</li>
+<li>Distinguish a local commit from a commit available on GitHub.</li>
+<li>Explain the direction of Push and Pull and how Sync combines them.</li>
+</ul>
+<h2 id="how-this-lesson-connects-to-the-lab">How this lesson connects to the lab</h2>
+<p>The files and interface images in this chapter are explanatory examples. You do not need to create a notes file or perform these examples while reading. <span>Lab 2 — Website Publishing</span> contains the practical Save, Stage, Commit, and Push steps for the supplied website.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-working-files-and-tracked-versions">1. Working files and tracked versions</h3>
+<h4 id="learn">Learn</h4>
+<p>Saving writes the current text to your local file. Git can see a new or changed file, but saving alone does not record a commit.</p>
+<p>An <strong>untracked</strong> file has not been added to Git’s staging area or committed history. After the file is committed, Git can compare subsequent revisions with the recorded version.</p>
+<h4 id="observe">Observe</h4>
+<p>VS Code normally marks a new, untracked file with <strong>U</strong>. Git sees the file in your working folder. The file has not yet been committed or uploaded to GitHub.</p>
+<p><a href="figures/009.svg"><img src="figures/009.svg" alt="VS Code Source Control reference showing workflow-notes.md under Changes with the U status" width="700" title="Open full-size reference"></a></p>
+<p>The <strong>U</strong> beside the filename means untracked. The <strong>+ (Stage Changes)</strong> control selects content for the next commit. Saving the file leaves it under Changes until you stage it.</p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<ul>
+<li><details>
+<summary>Does Save upload your file to GitHub? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. Save writes changes to the file on your computer. Commit records them in local Git history, and Push uploads the commits to GitHub.</p>
+
+</details>
+</li>
+<li><details>
+<summary>What does U tell you about a new file? <span class="answer-toggle">Show answer</span></summary>
+
+<p><code>U</code> means untracked: Git has not yet included the new file in the staging area or a commit.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="2-staging-and-committing">2. Staging and committing</h3>
+<h4 id="learn">Learn</h4>
+<p><strong>Staging</strong> selects the file content for the next commit. A <strong>commit</strong> records that staged snapshot in local Git history with a message describing the change.</p>
+<p>If you edit a file after staging it, the later edits remain outside that staged snapshot until you stage them too.</p>
+<h4 id="observe">Observe</h4>
+<p>In this interface reference, a selected file appears under <strong>Staged Changes</strong>. The message describes what its commit will record.</p>
+<p><a href="figures/008.svg"><img src="figures/008.svg" alt="Illustrated Source Control view with a file under Staged Changes and a descriptive commit message" width="700" title="Open full-size reference"></a></p>
+<p>After a commit, VS Code no longer lists the file under Changes when the working copy matches the committed version. The commit appears in local history. With an existing remote connection, Source Control Graph or the Status Bar may show an outgoing commit. A clean change list can still have outgoing commits waiting to be pushed.</p>
+<p><a href="figures/003.svg"><img src="figures/003.svg" alt="VS Code Source Control Graph reference showing a local commit ahead of the remote branch" width="700" title="Open full-size reference"></a></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<ul>
+<li><details>
+<summary>What does staging select? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Staging selects the current file content to include in the next commit. Later edits are not added to that staged snapshot automatically.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Can your local change list be empty while GitHub is still missing your latest commit? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Yes. A clean working tree means there are no uncommitted changes. Local commits may still need to be pushed to GitHub.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="3-pushing-and-verifying-online">3. Pushing and verifying online</h3>
+<h4 id="learn">Learn</h4>
+<p><strong>Push</strong> uploads local commits to the connected remote repository. In your clone, the remote is normally named <code>origin</code>.</p>
+<p>Your Git author name and email identify the author of a commit. GitHub authentication verifies the account used to access the remote repository.</p>
+<h4 id="observe">Observe</h4>
+<p>In the example, a successful push makes the file and commit available in the online repository. The local and remote branch labels point to the same commit. This uploads source files, but does not by itself enable a public website.</p>
+<p><a href="figures/007.svg"><img src="figures/007.svg" alt="VS Code Source Control Graph reference showing main and origin/main on the same commit after Push" width="700" title="Open full-size reference"></a></p>
+<p>Matching file content and the expected commit in GitHub’s history provide evidence of a successful push.</p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<ul>
+<li><details>
+<summary>Which action uploads a local commit? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Push uploads local commits to the connected remote repository.</p>
+
+</details>
+</li>
+<li><details>
+<summary>How can you verify that a pushed commit is present in the remote repository? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Open your repository on GitHub. Check the file content and confirm that the expected commit appears in its history.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="4-reviewing-changes-and-focused-commits">4. Reviewing changes and focused commits</h3>
+<h4 id="learn">Learn</h4>
+<p>A diff compares versions. Added and removed lines help you inspect what a commit will change. A focused commit groups a related set of edits under a meaningful message.</p>
+<h4 id="observe">Observe</h4>
+<p>A previously committed file is tracked. A later saved edit normally has an <strong>M</strong> for modified. In this reference, the diff highlights two added explanations. A focused commit would record those related additions together, with a message describing them.</p>
+<p><a href="figures/004.svg"><img src="figures/004.svg" alt="VS Code diff editor reference highlighting the two new paragraphs beside the Source Control changes list" width="700" title="Open full-size reference"></a></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<ul>
+<li><details>
+<summary>Why should you inspect the diff before committing? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The diff lets you verify that the commit contains the intended changes and identify accidental edits before recording them.</p>
+
+</details>
+</li>
+<li><details>
+<summary>If you edit again after staging, what must you do to include the newest text? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Stage the file again to update the staged snapshot with the newest text, then review and commit it.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="5-retrieving-remote-changes">5. Retrieving remote changes</h3>
+<h4 id="learn">Learn</h4>
+<p><strong>Pull</strong> retrieves commits from the remote repository and integrates them into the current local branch. A clean working copy makes incoming changes easier to identify and avoids mixing them with unfinished local edits.</p>
+<p>VS Code’s <strong>Sync Changes</strong> combines a pull followed by a push. Use <strong>More Actions (...) &gt; Pull</strong> or <strong>More Actions (...) &gt; Push</strong> when you intend to perform only one operation. You can select <strong>Sync Changes</strong> in Source Control when you intend to do both.</p>
+<h4 id="observe">Observe</h4>
+<p>In this reference, a sentence was added to the online notes. After Pull, that sentence and its commit appear locally. Source Control shows no remaining file changes because the working copy matches the recorded version.</p>
+<p><a href="figures/006.svg"><img src="figures/006.svg" alt="VS Code reference showing the incoming commit in Source Control Graph and the pulled sentence in the editor" width="700" title="Open full-size reference"></a></p>
+<p>If local changes or conflicting edits stop a pull, read the message and ask for help before discarding work. Do not use force push to resolve a synchronization error without first understanding its effect on repository history.</p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<ul>
+<li><details>
+<summary>Which direction does pull move commits? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Pull retrieves commits from the remote repository and integrates them into your current local branch.</p>
+
+</details>
+</li>
+<li><details>
+<summary>What extra action does Sync perform compared with Push alone? <span class="answer-toggle">Show answer</span></summary>
+
+<p>In VS Code, Sync Changes performs a pull before a push. Push alone sends local commits to the remote.</p>
+
+</details></li>
+</ul>
+</section>
+<h2 id="workflow-summary">Workflow summary</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What changes?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Save</td>
+<td>The working file on your computer</td>
+</tr>
+<tr>
+<td>Stage</td>
+<td>The content selected for the next commit</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>Local version history</td>
+</tr>
+<tr>
+<td>Push</td>
+<td>The remote repository receives local commits</td>
+</tr>
+<tr>
+<td>Pull</td>
+<td>The local repository receives and integrates remote commits</td>
+</tr>
+</tbody></table>
+<p>An empty change list means there are no uncommitted edits. It does not prove that outgoing commits have been pushed. A successful push does not by itself prove that a website has been deployed.</p>
+<p><span>Lab 2 — Website Publishing</span> provides the practical workflow and requires one public website URL. No notes file or history link is submitted for this chapter.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="git-command-reference.html">Optional Git command reference</a> — terminal equivalents for additional practice. The lesson and Lab 2 use VS Code controls.</li>
+<li><a href="https://code.visualstudio.com/docs/sourcecontrol/staging-commits">VS Code: staging and committing</a></li>
+<li><a href="https://code.visualstudio.com/docs/sourcecontrol/repos-remotes">VS Code: repositories and remotes</a></li>
+<li><a href="https://code.visualstudio.com/docs/sourcecontrol/history">VS Code: viewing history</a></li>
+</ul>
+<h2 id="workflow-reference">Workflow reference</h2>
+<p>This interface illustration shows example notes and matching local and remote branch labels. It explains the final synchronized state; creating this notes file is not an assignment.</p>
+<p><a href="figures/005.svg"><img src="figures/005.svg" alt="Completed workflow reference showing all four notes in the editor and matching branch labels in Source Control Graph" width="700" title="Open full-size reference"></a></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-1-1.html" rel="prev">Previous: 1-1 Development Environment</a><a href="index.html">Table of Contents</a><a href="lesson-1-3.html" rel="next">Next: 1-3 Web Foundations &amp; Publishing</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

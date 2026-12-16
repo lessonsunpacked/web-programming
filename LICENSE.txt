@@ -1,0 +1,13 @@
+© 2026 Ethan Akarapunchai. All rights reserved.
+
+These materials are intended solely for recipients designated by the author.
+
+Students currently enrolled in a course taught by the author and other recipients authorized by the author may download, copy, and modify the materials solely to complete assigned coursework. They may include the materials needed for their assignments in their course repositories and publish their assigned coursework through GitHub Pages as required by the course instructions.
+
+Retain this copyright notice and LICENSE.txt with copies of the original materials.
+
+Except for the permissions stated above, reproduction, distribution, or use by others without written permission is strictly prohibited.
+
+This notice applies only to original materials owned by Ethan Akarapunchai. Third-party materials, including images, remain subject to their respective copyright notices and terms of use. This notice does not override rights granted under applicable law or GitHub's Terms of Service.
+
+The current copyright and licensing explanation is in textbook/copyright-and-licensing.md. No Creative Commons public license is active for this edition. Any retained CC BY-NC-ND 4.0 notice under licensing/future-options/ is inactive reference material.

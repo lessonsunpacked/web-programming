@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 4-1 Web Usability &amp; Accessibility — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 4-1 Web Usability &amp; Accessibility</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html" aria-current="page"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 4-1</p><h1 id="web-usability--accessibility">Web Usability &amp; Accessibility</h1>
+<p>Continue <strong>The Commons</strong> from the completed Lesson 3-5 website. Improve the existing responsive website for understandable content and keyboard access. Preserve earlier content, visual design, navigation, menu data and form behavior except for the explicit changes below.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Provide a keyboard route past repeated navigation.</li>
+<li>Maintain meaningful page titles, descriptions and semantic content.</li>
+<li>Associate existing form help with a relevant control.</li>
+<li>Review focus, clarity and task completion without claiming certification.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em> and open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>Expand <strong><code>webdev/lessons/lesson-4-1/</code></strong> in <em><strong>Explorer</strong></em>. Its starter matches the completed Lesson 3-5 website plus <strong><code>accessibility-4-1.txt</code></strong>.</li>
+<li>Read the new reference. Right-click <strong><code>index.html</code></strong> and choose <em><strong>Open with Live Server</strong></em>. Check all three pages before editing.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/lessons/lesson-4-1/
+    accessibility-4-1.txt
+    content.txt
+    css/styles.css
+    form-content.txt
+    img/campus-lunch.png
+    index.html
+    layout-3-1.txt
+    layout-3-2.txt
+    menu.html
+    navigation-3-4.txt
+    responsive-3-5.txt
+    table-content.txt
+    visit.html
+    visual-3-3.txt</code></pre></div>
+<p>If the folder is missing, ask your instructor for the current course files. Keep the existing workspace and repository. New files introduced later in this chapter are created at their stated step. Reference text files support the lesson; they do not replace its explanation and checks.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-a-route-to-main-content">1. A Route to Main Content</h3>
+<h4 id="learn">Learn</h4>
+<p>Usability asks whether people can understand and complete a task. Accessibility considers barriers that prevent people with disabilities from doing so. They overlap, but a pleasant visual design alone does not establish accessibility. Begin with a concrete keyboard task: reaching the main content without repeating navigation on every page.</p>
+<p>A skip link points to the main region’s ID. Give the target tabindex=&quot;-1&quot; so it can receive focus without becoming an extra stop in the ordinary Tab sequence. This introductory design keeps the skip link visible at all times. Preserve the existing main class on Home.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>On all three pages, add the skip anchor immediately after <code>&lt;body&gt;</code>.</li>
+<li>Add <code>id=&quot;main-content&quot;</code> and <code>tabindex=&quot;-1&quot;</code> to each existing main opening tag, preserving Home’s class. Use the exact opening tags below.</li>
+<li>Append the CSS. Reload each page, press Tab to reach the skip link, then Enter.</li>
+</ol>
+<p>Insert this fragment immediately after the stated existing element in all three HTML documents. The existing target is <code>&lt;body&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">class</span>=<span class="syntax-value">"skip-link"</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"#main-content"</span>&gt;Skip to main content&lt;/<span class="syntax-tag">a</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>index.html</code></strong>. The existing target is <code>&lt;main class=&quot;home-layout&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">main</span> <span class="syntax-attribute">class</span>=<span class="syntax-value">"home-layout"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"main-content"</span> <span class="syntax-attribute">tabindex</span>=<span class="syntax-value">"-1"</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>menu.html</code></strong>. The existing target is <code>&lt;main&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">main</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"main-content"</span> <span class="syntax-attribute">tabindex</span>=<span class="syntax-value">"-1"</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;main&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">main</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"main-content"</span> <span class="syntax-attribute">tabindex</span>=<span class="syntax-value">"-1"</span>&gt;</code></pre></div>
+<p>Append this rule block to <strong><code>css/styles.css</code></strong>.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Provide a visible route past repeated navigation. */
+.skip-link { display: block; width: 90%; max-width: 960px; margin: 0 auto; padding: 0.5rem 1rem; }</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The first keyboard link moves focus to the main region. The normal primary navigation remains available, with its original current-page and focus cues.</p>
+<p><img src="figures/092.png" alt="A Route to Main Content shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<details>
+  <summary>Does tabindex=&quot;-1&quot; add another normal Tab stop? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It allows the target to receive focus without adding it to the ordinary sequence.</p>
+</details>
+
+<details>
+  <summary>Does this one change certify the whole site? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It addresses one barrier and still needs broader review.</p>
+</details>
+</section>
+<h3 id="2-page-purpose-and-search-descriptions">2. Page Purpose and Search Descriptions</h3>
+<h4 id="learn">Learn</h4>
+<p>Meaningful titles and semantic headings help people distinguish documents. The existing titles already name Home, Menu or Visit and The Commons; keep them distinct. The root language declaration and meaningful image alternative text also remain in place. Improve a real need instead of changing correct content merely to make an edit.</p>
+<p>A concise meta description summarizes a page’s purpose. Search engines may use it in a result snippet, but indexing, ranking and exact snippet wording are not guaranteed. A private repository or a local file is not a public search listing. For course review, share the published website URL through the course site; no new marketing account is required.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Inspect the existing title, language, heading order and image alternative text. Preserve their meaningful content.</li>
+<li>Add the matching description immediately after the viewport meta element in each document, using the table below. Do not duplicate the viewport tag.</li>
+</ol>
+<p>Insert this fragment immediately after the stated existing element in <strong><code>index.html</code></strong>. The existing target is <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">meta</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"description"</span> <span class="syntax-attribute">content</span>=<span class="syntax-value">"Explore The Commons campus cafeteria, daily highlights and visiting information."</span>&gt;</code></pre></div>
+<p>Insert this fragment immediately after the stated existing element in <strong><code>menu.html</code></strong>. The existing target is <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">meta</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"description"</span> <span class="syntax-attribute">content</span>=<span class="syntax-value">"Compare sample breakfast, lunch and drink prices at The Commons campus cafeteria."</span>&gt;</code></pre></div>
+<p>Insert this fragment immediately after the stated existing element in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">meta</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"description"</span> <span class="syntax-attribute">content</span>=<span class="syntax-value">"Find The Commons hours, campus directions and a fictional practice feedback form."</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The visible content remains the same. Each page’s source now contains a distinct, accurate description in addition to its existing title. Use source inspection to check metadata; a screenshot cannot demonstrate search indexing.</p>
+<p><img src="figures/091.png" alt="Page Purpose and Search Descriptions shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<details>
+  <summary>Must a search engine display this exact description? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. A description is useful metadata, not a guarantee of indexing or snippet wording.</p>
+</details>
+
+<details>
+  <summary>Should you replace meaningful alternative text with an image filename? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Preserve the existing description of the image’s relevant content.</p>
+</details>
+</section>
+<h3 id="3-help-that-remains-available">3. Help That Remains Available</h3>
+<h4 id="learn">Learn</h4>
+<p>A form label identifies a control, while help text explains how or why to use it. The existing form already has explicit labels and grouped choices. Keep those relationships. Its fictional-data and static-preview explanation is useful help that should remain visible before someone enters information.</p>
+<p>Aria-describedby connects a control to supplementary text using an ID. It supplements the label instead of replacing it. Associate the existing Comments textarea with the existing explanation. This does not create form validation or imply that feedback will be processed. Native required-field validation follows in the next lesson.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>In <strong><code>visit.html</code></strong>, give the existing fictional-data explanation paragraph the ID <code>feedback-help</code>. Preserve its text.</li>
+<li>Add <code>aria-describedby=&quot;feedback-help&quot;</code> to the Comments textarea. Preserve its ID, name, rows and columns.</li>
+</ol>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;p&gt;Practice with fictional details only.</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">p</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"feedback-help"</span>&gt;Practice with fictional details only.</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;textarea id=&quot;comments&quot; name=&quot;comments&quot; rows=&quot;3&quot; cols=&quot;24&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">textarea</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"comments"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"comments"</span> <span class="syntax-attribute">rows</span>=<span class="syntax-value">"3"</span> <span class="syntax-attribute">cols</span>=<span class="syntax-value">"24"</span> <span class="syntax-attribute">aria-describedby</span>=<span class="syntax-value">"feedback-help"</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The visible explanation stays above the form. The textarea’s accessible description can now include that help, while its explicit Comments label remains unchanged.</p>
+<p><img src="figures/086.png" alt="Help That Remains Available shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<details>
+  <summary>Does aria-describedby replace the textarea label? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It associates extra help while preserving the explicit label.</p>
+</details>
+
+<details>
+  <summary>Does the association store or deliver feedback? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. The form remains a static local preview.</p>
+</details>
+</section>
+<h3 id="4-focus-across-the-whole-task">4. Focus Across the Whole Task</h3>
+<h4 id="learn">Learn</h4>
+<p>Keyboard review includes every actionable element, not only the primary menu. Follow the skip link, ordinary content links, scrolling table region and form controls. Visible focus should make the current target identifiable without changing document order. The current-page navigation border still describes location rather than keyboard input.</p>
+<p>Use a consistent outline for the existing controls and links. An outline does not consume layout space, and an offset separates it from a border. Keep the previously checked text colors and underlines. A screenshot of a focus ring does not establish screen-reader behavior; hands-on assistive-technology testing remains a separate review.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the focus rules below, preserving existing styles.</li>
+<li>Use only the keyboard to navigate to Menu, scroll the table and reach Visit’s controls.</li>
+<li>Confirm that the skip target is visibly identified after activation.</li>
+</ol>
+<p>Append this rule block to <strong><code>css/styles.css</code></strong>.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Keep focus visible throughout links, data scrolling and forms. */
+a:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, button:focus-visible, .table-scroll:focus-visible {
+    outline: 3px solid #214e3b;
+    outline-offset: 3px;
+}
+main:focus { outline: 3px solid #214e3b; outline-offset: -3px; }</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The focused link or control has a clear outside outline. Main receives its own target outline after the skip action, and earlier form interaction still works.</p>
+<p><img src="figures/093.png" alt="Focus Across the Whole Task shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<details>
+  <summary>Is a current-page border sufficient to show the keyboard target? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Location and focus are different states.</p>
+</details>
+
+<details>
+  <summary>Should you rearrange keyboard order with positive tabindex values? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Preserve the meaningful source order and use native interaction.</p>
+</details>
+</section>
+<h3 id="5-clear-context-and-usability-review">5. Clear Context and Usability Review</h3>
+<h4 id="learn">Learn</h4>
+<p>Useful content answers a visitor’s immediate questions in understandable language. Keep the existing weekday names and explicit US-dollar prices. A reader outside the campus region may also need to know which local time the hours describe. Add a short clarification without inventing translations, events or delivery promises.</p>
+<p>Review the website through tasks: find a price, find the hours, reach the feedback form, identify the current page and complete a keyboard route. Inspect at narrow and wide widths and with enlarged text. Record any remaining problems for the instructor. Automated checks support this review but do not establish complete accessibility, global suitability or course-level outcome attainment.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Add the same context sentence after the hours information on Home and Visit, in the positions shown below.</li>
+<li>Complete the five review tasks above using the existing content. Recheck narrow and wide layouts, labels, underlines and the earlier contrast pairs.</li>
+</ol>
+<p>Replace the matching existing fragment in <strong><code>index.html</code></strong>. The existing target is <code>&lt;p&gt;&lt;a href=&quot;visit.html&quot;&gt;Plan your visit&lt;/a&gt;&lt;/p&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">p</span>&gt;Hours use the campus local time. Prices are listed in US dollars.&lt;/<span class="syntax-tag">p</span>&gt;
+            &lt;<span class="syntax-tag">p</span>&gt;&lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"visit.html"</span>&gt;Plan your visit&lt;/<span class="syntax-tag">a</span>&gt;&lt;/<span class="syntax-tag">p</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;li&gt;Saturday–Sunday: Closed&lt;/li&gt;             &lt;/ul&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                &lt;<span class="syntax-tag">li</span>&gt;Saturday–Sunday: Closed&lt;/<span class="syntax-tag">li</span>&gt;
+            &lt;/<span class="syntax-tag">ul</span>&gt;
+            &lt;<span class="syntax-tag">p</span>&gt;Hours use the campus local time. Prices are listed in US dollars.&lt;/<span class="syntax-tag">p</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The hours now identify campus local time, and the price context remains explicit. The site retains all original information and its static practice form.</p>
+<p><img src="figures/087.png" alt="Clear Context and Usability Review shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<details>
+  <summary>Does an English language declaration prove suitability for every global audience? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Language, time, terminology and cultural context still need deliberate review.</p>
+</details>
+
+<details>
+  <summary>Can an automated checker replace every task and assistive-technology test? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Combine technical checks with real interaction and the remaining review work.</p>
+</details>
+</section>
+<h2 id="check-your-finished-website">Check Your Finished Website</h2>
+<ol>
+<li>Compare the saved source with this chapter and the new specification. Check filenames, selectors, IDs, nesting and local paths.</li>
+<li>Follow Home, Menu, Visit and the hours links. Confirm the original image, menu records and earlier design remain intact.</li>
+<li>Inspect all pages at 320px, 390px and 1280px. Check the table’s local scrolling region, readable content and the primary navigation states. Recheck the appropriate breakpoint boundary from Lesson 3-5.</li>
+<li>Use the keyboard through the available skip link, ordinary links, table region and form controls. Test radio exclusivity, optional checkboxes and the fictional preview. In Lesson 4-2 and later, include all required constraints and the new numeric field.</li>
+<li>Check edited HTML using the <a href="lesson-2-5.html#check-your-html">HTML checking procedure</a>. A conformance result does not establish every visual, keyboard or assistive-technology behavior.</li>
+</ol>
+<p>A native or automated check is one source of evidence. Full accessibility review, screen-reader listening tests and real student publication remain separate requirements. Use fictional values throughout this static form.</p>
+<h2 id="connection-to-lab-9">Connection to Lab 9</h2>
+<p>Complete Lesson 4-2 before beginning the combined assessment. Complete <span>Lab 9 — Web Accessibility &amp; Input Validation</span> using your own completed Lab 8 The Commons website. Copy it into the next lab folder and preserve earlier submissions. Use the lab’s independent specification and submit one published Home URL through your <strong>course site</strong>.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://www.w3.org/WAI/WCAG22/Techniques/general/G1">W3C: Skip repeated content</a></li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">Google: SEO Starter Guide</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-describedby">MDN: aria-describedby</a></li>
+<li><a href="https://www.w3.org/WAI/test-evaluate/easy-checks/">W3C: Easy Checks</a></li>
+</ul>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>These captures show the final local files. Browser defaults, fonts, native validation messages and controls can vary. They do not establish public publication or accessibility certification.</p>
+<h3 id="home">Home</h3>
+<p><img src="figures/088.png" alt="Completed Lesson 4-1 Home"></p>
+<h3 id="menu">Menu</h3>
+<p><img src="figures/089.png" alt="Completed Lesson 4-1 Menu"></p>
+<h3 id="visit--feedback">Visit &amp; Feedback</h3>
+<p><img src="figures/090.png" alt="Completed Lesson 4-1 Visit &amp; Feedback"></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-3-5.html" rel="prev">Previous: 3-5 Responsive Web Design</a><a href="index.html">Table of Contents</a><a href="lesson-4-2.html" rel="next">Next: 4-2 Form Validation</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

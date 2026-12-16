@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 2-2 Text, Links &amp; Images — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 2-2 Text, Links &amp; Images</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html" aria-current="page"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 2-2</p><h1 id="text-links--images">Text, Links &amp; Images</h1>
+<p>In this lesson, you will add a food photograph, a list of favorites, and page links to <strong>The Commons</strong>. You will start with the completed Home page from Lesson 2-1 and connect it to the Menu and Visit pages included in the starter.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Create an unordered list and identify when an ordered list is appropriate.</li>
+<li>Connect pages using relative links and descriptive link text.</li>
+<li>Link to a named section within a page.</li>
+<li>Embed a local image with descriptive alternative text.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em>.</li>
+<li>Open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>In <em><strong>Explorer</strong></em>, expand <strong><code>webdev/lessons/lesson-2-2/</code></strong>.</li>
+<li>Confirm that the supplied files match this structure. Keep them in this folder.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/
+    lessons/
+        lesson-2-2/
+            content.txt
+            index.html
+            menu.html
+            visit.html
+            img/
+                campus-lunch.png</code></pre></div>
+<p>Complete <span>Lab 1</span> before starting this lesson. The starter files are included in your course repository. If <strong><code>lesson-2-2/</code></strong> is missing, ask your instructor for the current course files. Use <strong><code>content.txt</code></strong> for the supplied wording.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-page-navigation">1. Page Navigation</h3>
+<h4 id="learn">Learn</h4>
+<p>A hyperlink uses an <code>a</code> element. Its <code>href</code> attribute identifies the destination, and its text describes the destination. Relative paths are resolved from the current file&#39;s location. All three pages are stored in the same directory, so each relative link can use the destination filename.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>In <em><strong>Explorer</strong></em>, open <strong><code>webdev/lessons/lesson-2-2/index.html</code></strong>.</li>
+<li>Inside <code>header</code>, immediately after the tagline paragraph and before <code>&lt;/header&gt;</code>, add this navigation.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">        &lt;<span class="syntax-tag">nav</span> <span class="syntax-attribute">aria-label</span>=<span class="syntax-value">"Main navigation"</span>&gt;
+            &lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"index.html"</span>&gt;Home&lt;/<span class="syntax-tag">a</span>&gt;
+            &lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"menu.html"</span>&gt;Menu&lt;/<span class="syntax-tag">a</span>&gt;
+            &lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"visit.html"</span>&gt;Visit &amp;amp; feedback&lt;/<span class="syntax-tag">a</span>&gt;
+        &lt;/<span class="syntax-tag">nav</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save the file. In <em><strong>Explorer</strong></em>, right-click <strong><code>index.html</code></strong> and select <em><strong>Open with Live Server</strong></em>. Three text links appear below the tagline. Click <em><strong>Menu</strong></em>, then use the supplied navigation to return to <em><strong>Home</strong></em>. Repeat with <em><strong>Visit &amp; feedback</strong></em>.</p>
+<p><a href="figures/022.png"><img src="figures/022.png" alt="Lesson 2-2 checkpoint showing the new Home, Menu and Visit and feedback navigation links below The Commons heading and tagline" width="900" title="Open full-size reference"></a></p>
+<p><code>nav</code> groups the main navigation. <code>aria-label</code> gives that region an accessible name. <code>href=&quot;menu.html&quot;</code> points to the Menu page in this folder; <strong><code>/menu.html</code></strong> would instead start at the website root. Avoid a path copied from your computer such as a drive letter or <code>/Users/...</code>.</p>
+<p><strong>Live Server</strong> updates the browser when you save. Refresh the page if an update does not appear.</p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<ul>
+<li><details>
+<summary>What does the <code>href</code> attribute identify? <span class="answer-toggle">Show answer</span></summary>
+
+<p><code>href</code> identifies the link’s destination, which can be a page, another resource, or a fragment within a page.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Why does <strong><code>menu.html</code></strong> locate a different destination from <strong><code>/menu.html</code></strong>? <span class="answer-toggle">Show answer</span></summary>
+
+<p><code>menu.html</code> is resolved relative to the current page’s folder. <code>/menu.html</code> starts at the website’s root, which can be outside the lesson or repository project folder.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="2-local-images-and-alternative-text">2. Local Images and Alternative Text</h3>
+<h4 id="learn">Learn</h4>
+<p><code>img</code> embeds an image. The <code>src</code> attribute identifies the image file. The <code>alt</code> attribute provides a text alternative that communicates the image’s relevant content. The <code>img</code> element is a void element, so it has no end tag.</p>
+<h4 id="build">Build</h4>
+<p>In the first <code>section</code>, place this image immediately after the two introductory paragraphs and before that section&#39;s <code>&lt;/section&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">img</span> <span class="syntax-attribute">src</span>=<span class="syntax-value">"img/campus-lunch.png"</span> <span class="syntax-attribute">width</span>=<span class="syntax-value">"600"</span> <span class="syntax-attribute">alt</span>=<span class="syntax-value">"A colorful grain bowl, toasted sandwich and citrus water on a cafeteria table"</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save the file and check the browser. The food photograph appears below the two paragraphs. If it does not load, check <strong><code>img/</code></strong>, the filename, and letter case. The photograph loads from your local <strong><code>img/</code></strong> folder.</p>
+<p><a href="figures/017.png"><img src="figures/017.png" alt="Home page after adding the supplied food photograph below the introduction" width="900" title="Open full-size reference"></a></p>
+<p>The relative path <strong><code>img/campus-lunch.png</code></strong> identifies the image inside the <code>img</code> directory. The <code>width=&quot;600&quot;</code> attribute sets its displayed width to 600 CSS pixels. The alternative text describes the image content in the context of this page. Responsive sizing is introduced later; the fixed-width image may need horizontal scrolling on a narrow screen for now.</p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<ul>
+<li><details>
+<summary>What file does <strong><code>img/campus-lunch.png</code></strong> identify? <span class="answer-toggle">Show answer</span></summary>
+
+<p>It identifies <code>campus-lunch.png</code> inside the <code>img</code> folder next to the current HTML file.</p>
+
+</details>
+</li>
+<li><details>
+<summary>What information should the <code>alt</code> attribute communicate? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The <code>alt</code> text should communicate the image’s relevant content or purpose in context. A decorative image uses an empty <code>alt</code> value.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="3-ordered-and-unordered-lists">3. Ordered and Unordered Lists</h3>
+<h4 id="learn">Learn</h4>
+<p>An unordered list, <code>ul</code>, groups items whose sequence is not significant. Each <code>li</code> defines one list item. An ordered list, <code>ol</code>, represents a sequence, such as the directions on the Visit page.</p>
+<h4 id="build">Build</h4>
+<p>In the second <code>section</code>, immediately after its introductory paragraph, add this list.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">ul</span>&gt;
+                &lt;<span class="syntax-tag">li</span>&gt;Harvest bowl — $7.50&lt;/<span class="syntax-tag">li</span>&gt;
+                &lt;<span class="syntax-tag">li</span>&gt;Chicken melt — $8.00&lt;/<span class="syntax-tag">li</span>&gt;
+                &lt;<span class="syntax-tag">li</span>&gt;Breakfast wrap — $4.50&lt;/<span class="syntax-tag">li</span>&gt;
+            &lt;/<span class="syntax-tag">ul</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save the file and check the browser. The browser gives the three favorites bullet markers. Select <em><strong>Visit &amp; feedback</strong></em> and compare its numbered directions. Return to <em><strong>Home</strong></em>.</p>
+<p><a href="figures/020.png"><img src="figures/020.png" alt="The three-item unordered highlights list after adding ul and li; contextual links have not been added yet" width="900" title="Open full-size reference"></a></p>
+<p>A list expresses a relationship between items; typing bullet symbols into separate paragraphs would not create the same list structure. Keep all three <code>li</code> elements inside <code>ul</code>.</p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<ul>
+<li><details>
+<summary>When is an ordered list appropriate? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Use an ordered list when sequence matters, such as step-by-step directions.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Which element contains the individual items in an unordered list? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The <code>ul</code> element contains the <code>li</code> elements. Each <code>li</code> defines one item.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="4-contextual-links">4. Contextual Links</h3>
+<h4 id="learn">Learn</h4>
+<p>Links belong where readers need them, as well as in navigation. Descriptive link text tells readers what to expect.</p>
+<h4 id="build">Build</h4>
+<p>In the highlights section, immediately after <code>&lt;/ul&gt;</code>, add this paragraph.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">p</span>&gt;&lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"menu.html"</span>&gt;See the full menu&lt;/<span class="syntax-tag">a</span>&gt;&lt;/<span class="syntax-tag">p</span>&gt;</code></pre></div>
+<p>In the last section, after the location paragraph and before <code>&lt;/section&gt;</code>, add this paragraph.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">p</span>&gt;&lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"visit.html"</span>&gt;Plan your visit&lt;/<span class="syntax-tag">a</span>&gt;&lt;/<span class="syntax-tag">p</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save the file and check the browser. Test both links and use navigation to return to <em><strong>Home</strong></em>.</p>
+<p><a href="figures/019.png"><img src="figures/019.png" alt="Home page showing See the full menu below the highlights and Plan your visit below the location" width="900" title="Open full-size reference"></a></p>
+<p>These links use the same relative destinations as navigation, but their text fits the reader&#39;s immediate task. Keep them as links, rather than buttons, because they navigate to other pages.</p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<ul>
+<li><details>
+<summary>What destination should the link text Plan your visit communicate? <span class="answer-toggle">Show answer</span></summary>
+
+<p>It should lead to the Visit page, where readers can find information for planning a cafeteria visit.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Why is an anchor element appropriate for navigation to another page? <span class="answer-toggle">Show answer</span></summary>
+
+<p>An <code>a</code> element with <code>href</code> creates a hyperlink. It supports browser navigation and keyboard activation, making it appropriate for opening another page.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="5-fragment-links">5. Fragment Links</h3>
+<h4 id="learn">Learn</h4>
+<p>An <code>id</code> gives an element a unique identifier. A fragment beginning with <code>#</code> points to that identifier. A filename and fragment can be combined to open a particular section of another page.</p>
+<h4 id="build">Build</h4>
+<p>Change the last section&#39;s opening tag from <code>&lt;section&gt;</code> to:</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">        &lt;<span class="syntax-tag">section</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"hours"</span>&gt;</code></pre></div>
+<p>Save <strong><code>index.html</code></strong>. In the browser, select <em><strong>Visit &amp; feedback</strong></em>, then <em><strong>Return to the Home page hours</strong></em>.</p>
+<p>In <strong>VS Code</strong>, open <strong><code>visit.html</code></strong> and locate this supplied link. You do not need to add another copy.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">p</span>&gt;&lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"index.html#hours"</span>&gt;Return to the Home page hours&lt;/<span class="syntax-tag">a</span>&gt;&lt;/<span class="syntax-tag">p</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The browser opens <code>index.html#hours</code> and targets the Home page&#39;s hours section. Because this practice page is short, the browser may reach its maximum scroll position rather than placing the heading exactly at the top. Confirm the URL fragment and the matching ID.</p>
+<p><a href="figures/016.png"><img src="figures/016.png" alt="The Home page hours section reached by the supplied Visit-to-Home fragment link" width="900" title="Open full-size reference"></a></p>
+<p><strong><code>index.html</code></strong> selects the file and <code>#hours</code> selects its element. IDs must be unique in a document, and spelling and letter case must match. The link already opens Home. Adding the ID makes it target the hours section.</p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<ul>
+<li><details>
+<summary>How does <code>index.html#hours</code> identify both a page and an element? <span class="answer-toggle">Show answer</span></summary>
+
+<p><code>index.html</code> identifies the page. The fragment <code>#hours</code> identifies the element on that page whose <code>id</code> is <code>hours</code>.</p>
+
+</details>
+</li>
+<li><details>
+<summary>What must match between the URL fragment and the target element? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The fragment after <code>#</code> must match the target element’s <code>id</code> exactly, including capitalization. The target ID must be unique on that page.</p>
+
+</details></li>
+</ul>
+</section>
+<h2 id="check-your-finished-pages">Check Your Finished Pages</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Home retains its heading, tagline, three semantic sections, five original topic paragraphs, documentation comment, and footer.</li>
+<li><input disabled="" type="checkbox"> Home now has the three navigation links, local food image, three-item list, and two contextual page links.</li>
+<li><input disabled="" type="checkbox"> Test all three navigation destinations from each page.</li>
+<li><input disabled="" type="checkbox"> Test the Visit-to-Home fragment link.</li>
+<li><input disabled="" type="checkbox"> Use <kbd>Tab</kbd> and <kbd>Enter</kbd> to follow links. Keep the browser&#39;s visible focus indication.</li>
+<li><input disabled="" type="checkbox"> Confirm the photograph loads from this lesson&#39;s own <strong><code>img/</code></strong> folder.</li>
+<li><input disabled="" type="checkbox"> Check all three HTML pages with the <strong>W3C Nu HTML Checker</strong> using the steps below.</li>
+</ul>
+<h3 id="check-your-html">Check Your HTML</h3>
+<ol>
+<li>Open the <a href="https://validator.w3.org/nu/"><strong>W3C Nu HTML Checker</strong></a>.</li>
+<li>Under <em><strong>Check by</strong></em>, select <em><strong>file upload</strong></em>.</li>
+<li>Select your saved HTML file, then select <kbd>Check</kbd>.</li>
+<li>Correct any reported errors in <strong>VS Code</strong>, save, and check the file again.</li>
+</ol>
+<p>Repeat these steps for <strong><code>index.html</code></strong>, <strong><code>menu.html</code></strong>, and <strong><code>visit.html</code></strong>.</p>
+<table>
+<thead>
+<tr>
+<th>If you see this</th>
+<th>Check this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A broken image</td>
+<td>Confirm <strong><code>campus-lunch.png</code></strong> exists inside <strong><code>img/</code></strong> beside your HTML files; match the filename exactly</td>
+</tr>
+<tr>
+<td>A link opens the wrong location</td>
+<td>Use a relative sibling filename, without a leading slash</td>
+</tr>
+<tr>
+<td>The section link misses its target</td>
+<td>Match <code>#hours</code> to the unique <code>id=&quot;hours&quot;</code></td>
+</tr>
+<tr>
+<td>The browser displays <code>&amp;amp;</code> as text</td>
+<td>Avoid encoding the reference twice as <code>&amp;amp;amp;</code></td>
+</tr>
+</tbody></table>
+<p>A fourth favorite would be another <code>li</code> inside the same <code>ul</code>. Its position does not represent a required sequence.</p>
+<p>Next, Lesson 2-3 introduces external CSS. Keep the final HTML as a reference; use the starter package for that lesson.</p>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>Compare your Home, Menu, and Visit pages with the results below. Check the photograph, lists, navigation, and links. Click an image to enlarge it.</p>
+<h3 id="home--indexhtml">Home — <strong><code>index.html</code></strong></h3>
+<p><a href="figures/018.png"><img src="figures/018.png" alt="Finished Lesson 2-2 Home page without CSS, showing navigation, the local food photograph, highlights list, hours, contextual links and footer" width="900" title="Open full-size reference"></a></p>
+<h3 id="menu--menuhtml">Menu — <strong><code>menu.html</code></strong></h3>
+<p><a href="figures/021.png"><img src="figures/021.png" alt="Supplied Lesson 2-2 Menu page without CSS, showing breakfast, lunch, sides and drinks as semantic lists with sample prices" width="900" title="Open full-size reference"></a></p>
+<h3 id="visit--visithtml">Visit — <strong><code>visit.html</code></strong></h3>
+<p><a href="figures/023.png"><img src="figures/023.png" alt="Supplied Lesson 2-2 Visit page without CSS, showing opening hours, ordered directions and the link back to the Home hours section" width="900" title="Open full-size reference"></a></p>
+<h2 id="apply-your-skills">Apply Your Skills</h2>
+<p>Complete <span>Lab 3 — HTML Essentials</span> after Lessons 2-1 and 2-2. Use the lab’s own starter files, instructions, and rubric to complete the independent The Commons assignment.</p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-2-1.html" rel="prev">Previous: 2-1 HTML Fundamentals</a><a href="index.html">Table of Contents</a><a href="lesson-2-3.html" rel="next">Next: 2-3 CSS Fundamentals</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

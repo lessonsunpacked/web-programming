@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 2-1 HTML Fundamentals — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 2-1 HTML Fundamentals</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html" aria-current="page"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 2-1</p><h1 id="html-fundamentals">HTML Fundamentals</h1>
+<p>In this lesson, you will build the first HTML page for <strong>The Commons</strong>, a fictional college cafeteria. You will describe its content with HTML before adding images, links, and styling in later lessons.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Create a complete HTML document containing metadata and page content.</li>
+<li>Identify tags, elements, attributes, and values.</li>
+<li>Organize headings and paragraphs into meaningful page regions.</li>
+<li>Apply correct element nesting and write an HTML comment that documents page organization.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em>.</li>
+<li>Open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>In <em><strong>Explorer</strong></em>, expand <strong><code>webdev/lessons/lesson-2-1/</code></strong>.</li>
+<li>Confirm that the supplied files match this structure. Keep them in this folder.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/
+    lessons/
+        lesson-2-1/
+            content.txt
+            index.html</code></pre></div>
+<p>Complete <span>Lab 1</span> before starting this lesson. The starter files are included in your course repository. If <strong><code>lesson-2-1/</code></strong> is missing, ask your instructor for the current course files. Use <strong><code>content.txt</code></strong> for the supplied wording.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-document-structure">1. Document Structure</h3>
+<h4 id="learn">Learn</h4>
+<p>Hypertext Markup Language (HTML) describes the structure and meaning of webpage content. A browser reads that structure and displays the page.</p>
+<p>The <code>html</code> element is the document’s <strong>root element</strong>.</p>
+<p>The <code>html</code> element contains two elements with distinct roles:</p>
+<ul>
+<li><code>head</code> contains document metadata.</li>
+<li><code>body</code> contains the page content, including headings and paragraphs.</li>
+</ul>
+<p>The <code>title</code> element is nested inside <code>head</code>. Its text appears in the browser tab.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>In <em><strong>Explorer</strong></em>, open <strong><code>webdev/lessons/lesson-2-1/index.html</code></strong>.</li>
+<li>Replace its contents with this document shell.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html"><span class="syntax-tag">&lt;!doctype html&gt;</span>
+&lt;<span class="syntax-tag">html</span> <span class="syntax-attribute">lang</span>=<span class="syntax-value">"en"</span>&gt;
+&lt;<span class="syntax-tag">head</span>&gt;
+    &lt;<span class="syntax-tag">meta</span> <span class="syntax-attribute">charset</span>=<span class="syntax-value">"utf-8"</span>&gt;
+    &lt;<span class="syntax-tag">meta</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"viewport"</span> <span class="syntax-attribute">content</span>=<span class="syntax-value">"width=device-width, initial-scale=1"</span>&gt;
+    &lt;<span class="syntax-tag">title</span>&gt;Home | The Commons&lt;/<span class="syntax-tag">title</span>&gt;
+&lt;/<span class="syntax-tag">head</span>&gt;
+&lt;<span class="syntax-tag">body</span>&gt;
+&lt;/<span class="syntax-tag">body</span>&gt;
+&lt;/<span class="syntax-tag">html</span>&gt;</code></pre></div>
+<p><code>&lt;!doctype html&gt;</code> asks the browser to use standards mode. It is a declaration, not a paired element, so it has no closing tag.</p>
+<p>In <code>&lt;html lang=&quot;en&quot;&gt;</code>, <code>lang</code> is an attribute name and <code>en</code> is its value. This declares English as the document&#39;s primary language; it does not translate the text.</p>
+<p>The first <code>meta</code> element declares UTF-8 character encoding. The supplied file uses UTF-8. The second describes the viewport for later mobile work. It does not create a responsive layout by itself. <code>meta</code> is a void element: it cannot contain children and has no closing tag.</p>
+<h4 id="observe">Observe</h4>
+<p>Save the file. In <em><strong>Explorer</strong></em>, right-click <strong><code>index.html</code></strong> and select <em><strong>Open with Live Server</strong></em>. Check these two results:</p>
+<ul>
+<li><strong>Browser tab:</strong> <strong>Home | The Commons</strong>.</li>
+<li><strong>Page area:</strong> blank, because <code>body</code> has no content yet.</li>
+</ul>
+<p><strong>Live Server</strong> updates the browser when you save. Refresh the page if an update does not appear.</p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<ul>
+<li><details>
+<summary>Which element will contain the visible cafeteria content: <code>head</code> or <code>body</code>? <span class="answer-toggle">Show answer</span></summary>
+
+<p><code>body</code> contains the visible page content. <code>head</code> contains document metadata.</p>
+
+</details>
+</li>
+<li><details>
+<summary>In <code>lang="en"</code>, identify the attribute name and its value. <span class="answer-toggle">Show answer</span></summary>
+
+<p><code>lang</code> is the attribute name, and <code>en</code> is its value.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="2-page-introduction">2. Page Introduction</h3>
+<h4 id="learn">Learn</h4>
+<p>A page-level <code>header</code> introduces the page. A heading identifies what the page is about, and a paragraph contains ordinary text.</p>
+<p>Use <code>h1</code> for this page&#39;s main heading and <code>p</code> for its tagline. Choose the heading level according to the content hierarchy.</p>
+<h4 id="build">Build</h4>
+<p>Inside <code>body</code>, add this header. Retain the existing document structure.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">header</span>&gt;
+        &lt;<span class="syntax-tag">h1</span>&gt;The Commons&lt;/<span class="syntax-tag">h1</span>&gt;
+        &lt;<span class="syntax-tag">p</span>&gt;Good food. Better breaks.&lt;/<span class="syntax-tag">p</span>&gt;
+    &lt;/<span class="syntax-tag">header</span>&gt;</code></pre></div>
+<p>In <code>&lt;p&gt;Good food. Better breaks.&lt;/p&gt;</code>, <code>&lt;p&gt;</code> is the start tag, the sentence is the content, and <code>&lt;/p&gt;</code> is the end tag. Together, they form one paragraph element. A tag is only part of an element.</p>
+<p>Indent the <code>h1</code> and <code>p</code> because they are children of <code>header</code>. The tags establish the relationship; indentation helps you read it.</p>
+<h4 id="observe">Observe</h4>
+<p>Save the file and check the browser. You should see <strong>The Commons</strong> as a large heading and the tagline as a separate paragraph below it.</p>
+<p><a href="figures/013.png"><img src="figures/013.png" alt="The Commons heading and Good food. Better breaks. paragraph displayed after adding the page header" width="900" title="Open full-size reference"></a></p>
+<p>The browser supplies the default sizes and spacing. The heading appears on the page because it is an <code>h1</code> inside <code>body</code>; the separate <code>title</code> still names the browser tab.</p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<ul>
+<li><details>
+<summary>If you change only the text in <code>title</code>, will the visible <code>h1</code> change too? Why? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. <code>title</code> labels the browser tab. The visible <code>h1</code> is a separate element inside <code>body</code>.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Change one word in the tagline, save, and refresh. Confirm that only the paragraph changes, then restore the original sentence. <span class="answer-toggle">Show answer</span></summary>
+
+<p>Only the tagline paragraph should change. The heading and other page content should remain the same. Restore the original tagline after checking the result.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="3-main-content-and-sections">3. Main Content and Sections</h3>
+<h4 id="learn">Learn</h4>
+<p>Semantic elements describe the role of content. <code>main</code> contains the page&#39;s dominant content, while <code>section</code> groups a distinct topic. A section&#39;s heading tells readers what that topic is about.</p>
+<p>This page has one main heading, <code>h1</code>. Its three topics use <code>h2</code>, one level below it. Meaningful regions and headings help people and software understand the page&#39;s structure.</p>
+<h4 id="build">Build</h4>
+<p>Immediately after <code>&lt;/header&gt;</code> and before <code>&lt;/body&gt;</code>, add this <code>main</code> element. The wording is also supplied in <strong><code>content.txt</code></strong>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">main</span>&gt;
+        &lt;<span class="syntax-tag">section</span>&gt;
+            &lt;<span class="syntax-tag">h2</span>&gt;Your everyday spot&lt;/<span class="syntax-tag">h2</span>&gt;
+            &lt;<span class="syntax-tag">p</span>&gt;A real lunch. A quick coffee. A little time to yourself.&lt;/<span class="syntax-tag">p</span>&gt;
+            &lt;<span class="syntax-tag">p</span>&gt;Find your everyday favorites, right here on campus.&lt;/<span class="syntax-tag">p</span>&gt;
+        &lt;/<span class="syntax-tag">section</span>&gt;
+        &lt;<span class="syntax-tag">section</span>&gt;
+            &lt;<span class="syntax-tag">h2</span>&gt;Today's highlights&lt;/<span class="syntax-tag">h2</span>&gt;
+            &lt;<span class="syntax-tag">p</span>&gt;Here are three favorites to try between classes.&lt;/<span class="syntax-tag">p</span>&gt;
+        &lt;/<span class="syntax-tag">section</span>&gt;
+        &lt;<span class="syntax-tag">section</span>&gt;
+            &lt;<span class="syntax-tag">h2</span>&gt;Hours &amp;amp; location&lt;/<span class="syntax-tag">h2</span>&gt;
+            &lt;<span class="syntax-tag">p</span>&gt;Monday–Friday, 7:30 am–3:00 pm.&lt;/<span class="syntax-tag">p</span>&gt;
+            &lt;<span class="syntax-tag">p</span>&gt;Student Center, ground floor, across from the campus bookstore.&lt;/<span class="syntax-tag">p</span>&gt;
+        &lt;/<span class="syntax-tag">section</span>&gt;
+    &lt;/<span class="syntax-tag">main</span>&gt;</code></pre></div>
+<p>The three sections are siblings inside <code>main</code>. Each section contains its own heading and paragraphs. Close each paragraph before its section, and close the final section before <code>main</code>.</p>
+<p>In the last heading, <code>&amp;amp;</code> is a character reference representing an ampersand. The semicolon ends the reference. Your source contains <code>&amp;amp;</code>, while the browser displays <code>&amp;</code>.</p>
+<h4 id="observe">Observe</h4>
+<p>Save the file and check the browser. Your page should now have the introduction followed by three headed topics.</p>
+<p><a href="figures/015.png"><img src="figures/015.png" alt="HTML cafeteria page after adding main and three sections: Your everyday spot, Today's highlights, and Hours and location; the footer has not been added yet" width="900" title="Open full-size reference"></a></p>
+<p>The topic headings have the same level because they describe sibling topics. <code>main</code> and <code>section</code> add meaning without automatically adding borders, backgrounds, or columns. Semantic structure supports accessibility, but it does not guarantee that every part of a website is accessible.</p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<ul>
+<li><details>
+<summary>Why do all three topic headings use <code>h2</code> rather than three more <code>h1</code> elements? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The three headings identify topics within the page, so they use <code>h2</code>, one level below the page’s main <code>h1</code>.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Trace <code>body → main → section → h2</code> in your source. Which element is the direct parent of the heading? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The <code>section</code> element is the direct parent of the <code>h2</code>.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="4-page-footer">4. Page Footer</h3>
+<h4 id="learn">Learn</h4>
+<p>A page-level <code>footer</code> contains closing information about the page, such as a credit or a short site note. Here it identifies The Commons as a classroom example.</p>
+<p>The footer describes the whole page, so it is a sibling of <code>header</code> and <code>main</code> inside <code>body</code>.</p>
+<h4 id="build">Build</h4>
+<p>After <code>&lt;/main&gt;</code> and before <code>&lt;/body&gt;</code>, add this footer.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">footer</span>&gt;
+        &lt;<span class="syntax-tag">p</span>&gt;The Commons — a fictional campus cafeteria for classroom practice.&lt;/<span class="syntax-tag">p</span>&gt;
+    &lt;/<span class="syntax-tag">footer</span>&gt;</code></pre></div>
+<p>Keep the paragraph inside <code>footer</code>. Close the footer before closing <code>body</code>.</p>
+<h4 id="observe">Observe</h4>
+<p>Save the file and check the browser. The classroom-practice note now appears below the hours and location.</p>
+<p><a href="figures/012.png"><img src="figures/012.png" alt="HTML cafeteria page with the new footer sentence below the three main content sections" width="900" title="Open full-size reference"></a></p>
+<p>The page now has three top-level content regions: its introduction, main content, and closing note. The default appearance is still plain because no CSS has been added.</p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<ul>
+<li><details>
+<summary>Where should this footer go: inside <code>main</code>, after <code>&lt;/body&gt;</code>, or between <code>&lt;/main&gt;</code> and <code>&lt;/body&gt;</code>? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Place this page-level footer between <code>&lt;/main&gt;</code> and <code>&lt;/body&gt;</code>, as a sibling of <code>main</code>.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Which element directly contains the footer paragraph? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The <code>footer</code> element directly contains the paragraph.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="5-html-comments">5. HTML Comments</h3>
+<h4 id="learn">Learn</h4>
+<p>An HTML comment documents a decision or explains how the source is organized. Comments can help someone understand the code without adding ordinary visible page text.</p>
+<p>A documentation comment explains the purpose or organization of the code.</p>
+<h4 id="build">Build</h4>
+<p>Inside <code>main</code>, immediately before the first <code>section</code>, add this comment.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">        <span class="syntax-comment">&lt;!-- Group the cafeteria information into three distinct topics. --&gt;</span></code></pre></div>
+<p><code>&lt;!--</code> begins the comment and <code>--&gt;</code> ends it. This comment explains why the three sections are grouped together.</p>
+<h4 id="observe">Observe</h4>
+<p>Save the file and check the browser. The visible page should look exactly as it did after adding the footer. The comment changes the source, not the displayed content.</p>
+<p>Return to <strong>VS Code</strong> and find your comment between <code>&lt;main&gt;</code> and the first <code>&lt;section&gt;</code>.</p>
+<p><a href="figures/011.png"><img src="figures/011.png" alt="HTML source showing the main start tag, the HTML documentation comment, and the first section" width="900" title="Open full-size reference"></a></p>
+<p>Anyone who can read the source can read the comment. If too much content disappears from the page, check that the closing <code>--&gt;</code> is present.</p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<ul>
+<li><details>
+<summary>Does an HTML comment protect private information from someone viewing the source? Why? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. An HTML comment is not displayed as ordinary page content, but anyone who can view the source can read it.</p>
+
+</details>
+</li>
+<li><details>
+<summary>What purpose does the comment explain in this page? <span class="answer-toggle">Show answer</span></summary>
+
+<p>It explains that the cafeteria information is grouped into three distinct topics inside <code>main</code>.</p>
+
+</details></li>
+</ul>
+</section>
+<h2 id="check-your-finished-page">Check Your Finished Page</h2>
+<ul>
+<li><input disabled="" type="checkbox"> The browser tab says <strong>Home | The Commons</strong>.</li>
+<li><input disabled="" type="checkbox"> The page contains one main heading, three topic headings, five topic paragraphs, the tagline, and the footer.</li>
+<li><input disabled="" type="checkbox"> <code>header</code>, <code>main</code>, and <code>footer</code> are siblings inside <code>body</code>.</li>
+<li><input disabled="" type="checkbox"> The source comment is present and the page displays an ampersand correctly.</li>
+<li><input disabled="" type="checkbox"> Check <strong><code>index.html</code></strong> with the <strong>W3C Nu HTML Checker</strong> using the steps below.</li>
+</ul>
+<h3 id="check-your-html">Check Your HTML</h3>
+<ol>
+<li>Open the <a href="https://validator.w3.org/nu/"><strong>W3C Nu HTML Checker</strong></a>.</li>
+<li>Under <em><strong>Check by</strong></em>, select <em><strong>file upload</strong></em>.</li>
+<li>Select your saved HTML file, then select <kbd>Check</kbd>.</li>
+<li>Correct any reported errors in <strong>VS Code</strong>, save, and check the file again.</li>
+</ol>
+<blockquote><p>[!WARNING]
+A browser can recover from some incorrect markup. A page that looks right can still contain HTML errors, so check both the source and the browser result.</p>
+</blockquote><p>In <code>&lt;section&gt;&lt;h2&gt;About&lt;/section&gt;&lt;/h2&gt;</code>, the <code>h2</code> must close before its parent <code>section</code>. The correct nesting is <code>&lt;section&gt;&lt;h2&gt;About&lt;/h2&gt;&lt;/section&gt;</code>.</p>
+<table>
+<thead>
+<tr>
+<th>If you see this</th>
+<th>Check this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A blank page after adding content</td>
+<td>Save, refresh, and confirm that the content is inside <code>body</code></td>
+</tr>
+<tr>
+<td>HTML displayed as text</td>
+<td>Confirm the file is <strong><code>index.html</code></strong>, not <strong><code>index.html.txt</code></strong></td>
+</tr>
+<tr>
+<td>Text becomes part of a heading</td>
+<td>Check the matching heading end tag</td>
+</tr>
+<tr>
+<td>No visual boxes around sections</td>
+<td>Expected: this lesson has no CSS</td>
+</tr>
+</tbody></table>
+<p>You have built a complete HTML page and used meaningful elements to organize it. Next, Lesson 2-2 adds the photograph, a highlights list, navigation, and links to supplied pages. You will begin that lesson with a supplied copy of this completed HTML.</p>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>Compare your page with the result below. Check the main heading, tagline, three content sections, and footer. Click the image to enlarge it.</p>
+<h3 id="indexhtml"><strong><code>index.html</code></strong></h3>
+<p><a href="figures/014.png"><img src="figures/014.png" alt="Finished Lesson 2-1 HTML-only cafeteria page with The Commons heading, tagline, three headed content sections and footer, without images, navigation or styling" width="900" title="Open full-size reference"></a></p>
+<h2 id="apply-your-skills">Apply Your Skills</h2>
+<p>Complete <span>Lab 3 — HTML Essentials</span> after Lessons 2-1 and 2-2. Use the lab’s own starter files, instructions, and rubric to complete the independent The Commons assignment.</p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-1-3.html" rel="prev">Previous: 1-3 Web Foundations &amp; Publishing</a><a href="index.html">Table of Contents</a><a href="lesson-2-2.html" rel="next">Next: 2-2 Text, Links &amp; Images</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

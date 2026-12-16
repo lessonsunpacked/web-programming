@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 3-4 Navigation Design — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 3-4 Navigation Design</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html" aria-current="page"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 3-4</p><h1 id="navigation-design">Navigation Design</h1>
+<p>Continue <strong>The Commons</strong> from the completed Lesson 3-3 website. Preserve its content, Home grid, menu table, image, form and local preview while applying this lesson’s changes.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Group consistent page links inside semantic navigation.</li>
+<li>Style navigation links with useful spacing and wrapping.</li>
+<li>Identify the current page with aria-current and a visible cue.</li>
+<li>Test pointer and keyboard states without changing link order.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em> and open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>Expand <strong><code>webdev/lessons/lesson-3-4/</code></strong> in <em><strong>Explorer</strong></em>. The supplied starter matches the completed Lesson 3-3 website plus <strong><code>navigation-3-4.txt</code></strong>.</li>
+<li>Read the new reference. Right-click <strong><code>index.html</code></strong> and select <em><strong>Open with Live Server</strong></em>. Check all three pages before editing.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/lessons/lesson-3-4/
+    content.txt
+    css/styles.css
+    form-content.txt
+    img/campus-lunch.png
+    index.html
+    layout-3-1.txt
+    layout-3-2.txt
+    menu.html
+    navigation-3-4.txt
+    table-content.txt
+    visit.html
+    visual-3-3.txt</code></pre></div>
+<p>If this folder is missing, ask your instructor for the current course files. Keep the existing workspace and repository. The reference supports this chapter; it does not replace the explanations and checks.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-a-consistent-navigation-list">1. A Consistent Navigation List</h3>
+<h4 id="learn">Learn</h4>
+<p>Primary navigation helps readers move among the main pages. Keep the same labels, destinations and order on every page. The nav element identifies a navigation region, and a list can communicate that the links form a related group. These are ordinary website links, not an application menu requiring special keyboard commands.</p>
+<p>The previous nav Flexbox rule arranged direct anchors. After introducing a list, the list becomes the single direct child of nav. Apply the row layout to ul so that its li children become the flex items. Reset the list’s default markers, margin and padding without removing its semantic HTML.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>On all three HTML pages, replace the existing nav block with the HTML below. Preserve its position inside header.</li>
+<li>Append the CSS below to <strong><code>css/styles.css</code></strong>. Save and preview all three pages.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">        &lt;<span class="syntax-tag">nav</span> <span class="syntax-attribute">aria-label</span>=<span class="syntax-value">"Main navigation"</span>&gt;
+            &lt;<span class="syntax-tag">ul</span>&gt;
+                &lt;<span class="syntax-tag">li</span>&gt;&lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"index.html"</span>&gt;Home&lt;/<span class="syntax-tag">a</span>&gt;&lt;/<span class="syntax-tag">li</span>&gt;
+                &lt;<span class="syntax-tag">li</span>&gt;&lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"menu.html"</span>&gt;Menu&lt;/<span class="syntax-tag">a</span>&gt;&lt;/<span class="syntax-tag">li</span>&gt;
+                &lt;<span class="syntax-tag">li</span>&gt;&lt;<span class="syntax-tag">a</span> <span class="syntax-attribute">href</span>=<span class="syntax-value">"visit.html"</span>&gt;Visit &amp;amp; feedback&lt;/<span class="syntax-tag">a</span>&gt;&lt;/<span class="syntax-tag">li</span>&gt;
+            &lt;/<span class="syntax-tag">ul</span>&gt;
+        &lt;/<span class="syntax-tag">nav</span>&gt;</code></pre></div>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Lay out the related navigation list items. */
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The links remain in their original order, now grouped in one list within Main navigation. The list wraps when necessary and has no visible bullets.</p>
+<p><img src="figures/076.png" alt="A Consistent Navigation List in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<details>
+  <summary>Which elements are flex items under nav ul? <span class="answer-toggle">Show answer</span></summary>
+  <p>The list items that are direct children of that ul.</p>
+</details>
+
+<details>
+  <summary>Should you add role=&quot;menu&quot; to this ordinary page navigation? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Keep the semantic navigation, list and ordinary links. An application menu has different behavior.</p>
+</details>
+</section>
+<h3 id="2-link-areas-and-spacing">2. Link Areas and Spacing</h3>
+<h4 id="learn">Learn</h4>
+<p>A link’s clickable area can include padding around its text. The inline-block display value allows the navigation anchor to form a box while remaining within its list item. The list gap separates neighboring items; anchor padding creates room inside each link.</p>
+<p>The transparent bottom border reserves space for the later current-page marker. Its initial color is invisible, but its width contributes to the box. This prevents the marker from changing a link’s box size when it appears. Do not replace links with buttons: each still navigates to a real document.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the link-box rules.</li>
+<li>Save and compare the spacing inside each link with the gap between list items.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Make the complete padded link area available for activation. */
+nav a {
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Each navigation label has a padded clickable area. Ordinary links inside main still retain their underlines. The destinations and reading order are unchanged.</p>
+<p><img src="figures/075.png" alt="Link Areas and Spacing in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<details>
+  <summary>Does padding create space inside or between link boxes? <span class="answer-toggle">Show answer</span></summary>
+  <p>Padding creates space inside each link box. The list gap separates items.</p>
+</details>
+
+<details>
+  <summary>Why reserve a transparent bottom border? <span class="answer-toggle">Show answer</span></summary>
+  <p>It leaves room for the current-page border without changing the box size later.</p>
+</details>
+</section>
+<h3 id="3-the-current-page">3. The Current Page</h3>
+<h4 id="learn">Learn</h4>
+<p>A current-page indicator answers where the reader is now. Mark only the matching navigation link with aria-current=&quot;page&quot; in each HTML document. Home marks Home, Menu marks Menu, and Visit marks Visit &amp; feedback. A static site needs the correct attribute in each file; CSS does not automatically infer it from the address.</p>
+<p>An attribute selector can style that marker. The bottom border gives a visible cue in addition to color, and aria-current communicates the state to supporting assistive technology. Keep the link destination, so the item remains an ordinary usable link.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Add <code>aria-current=&quot;page&quot;</code> to the matching navigation anchor on each page, as shown below. Do not add it to the other two anchors.</li>
+<li>Append the current-page CSS and save. Follow the navigation to inspect every page.</li>
+</ol>
+<p>Add the attribute to a different link in each document:</p>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Matching anchor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>index.html</code></strong></td>
+<td><code>&lt;a href=&quot;index.html&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;</code></td>
+</tr>
+<tr>
+<td><strong><code>menu.html</code></strong></td>
+<td><code>&lt;a href=&quot;menu.html&quot; aria-current=&quot;page&quot;&gt;Menu&lt;/a&gt;</code></td>
+</tr>
+<tr>
+<td><strong><code>visit.html</code></strong></td>
+<td><code>&lt;a href=&quot;visit.html&quot; aria-current=&quot;page&quot;&gt;Visit &amp;amp; feedback&lt;/a&gt;</code></td>
+</tr>
+</tbody></table>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Show the current document with a persistent border and surface. */
+nav a[aria-current="page"] {
+    background-color: #edf4df;
+    border-bottom-color: #214e3b;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The current link has a light surface and a dark bottom border. The marker follows the document because each page contains its own correct attribute. It remains visible when the pointer moves away.</p>
+<p><img src="figures/070.png" alt="The Current Page in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<details>
+  <summary>How many primary navigation links are marked on each page? <span class="answer-toggle">Show answer</span></summary>
+  <p>Exactly one: the link for the document currently being displayed.</p>
+</details>
+
+<details>
+  <summary>Is aria-current the same as keyboard focus? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Current page describes location. Focus identifies the control currently receiving keyboard input.</p>
+</details>
+</section>
+<h3 id="4-pointer-feedback-and-link-cues">4. Pointer Feedback and Link Cues</h3>
+<h4 id="learn">Learn</h4>
+<p>Hover describes a pointer resting over an element. It is temporary and differs from the persistent current-page state. Add feedback without hiding the current marker or changing the link’s destination. Do not make required information available only on hover, because keyboard and touch users may never trigger that state.</p>
+<p>Navigation groups can use their position, spacing and current border as cues. Links in ordinary prose need to remain recognizable within the text. This practice explicitly retains their underlines. The browser may also track visited links; visited state describes history, not which page is currently open.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the hover and content-link rules.</li>
+<li>Move the pointer across the navigation links. Then move away and confirm that the current-page marker remains.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Give pointer feedback while keeping prose links recognizable. */
+nav a:hover {
+    background-color: #edf4df;
+    color: #214e3b;
+    text-decoration: underline;
+}
+main a { text-decoration: underline; }</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The hovered item gains an underline and light surface. A different current link keeps its bottom border. A hover cue does not move keyboard focus or change the page until the link is activated.</p>
+<p><img src="figures/077.png" alt="Pointer Feedback and Link Cues in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<details>
+  <summary>Does hovering over Menu make it the current page? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. The page changes only after navigation; the current marker belongs to the displayed document.</p>
+</details>
+
+<details>
+  <summary>Why retain underlines on links in prose? <span class="answer-toggle">Show answer</span></summary>
+  <p>They help readers identify links without relying on color alone.</p>
+</details>
+</section>
+<h3 id="5-visible-keyboard-focus">5. Visible Keyboard Focus</h3>
+<h4 id="learn">Learn</h4>
+<p>Keyboard users move among ordinary links with Tab and activate a focused link with Enter. Focus must be visible on the actual element receiving input. A focus indicator should remain distinct even when that link is also the current page. The outline property draws an indicator without changing the allocated box size. Outline offset separates it from the link edge.</p>
+<p>The earlier global focus rule still applies, but this later navigation-specific rule makes its treatment explicit. Preserve focus indicators on form controls. Keep the DOM order rather than adding positive tabindex values or rearranging items visually. A visible focus ring alone does not establish complete keyboard accessibility; activation and destination checks also matter.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the focus rule. Save and reload Home.</li>
+<li>Use <kbd>Tab</kbd> to reach Home, Menu and Visit &amp; feedback in that order. Press <kbd>Enter</kbd> on Menu.</li>
+<li>Repeat the check from each page. Confirm the current marker and focus outline can be seen together.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Keep keyboard focus distinct from the persistent page marker. */
+nav a:focus-visible {
+    outline: 3px solid #214e3b;
+    outline-offset: 3px;
+    text-decoration: underline;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The focused link has an outside outline, while the current-page border remains inside its link box. Enter opens the correct page. Visit’s radio buttons, checkboxes and static preview retain their earlier behavior.</p>
+<p><img src="figures/074.png" alt="Visible Keyboard Focus in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<details>
+  <summary>What is the difference between focus and current page? <span class="answer-toggle">Show answer</span></summary>
+  <p>Focus is the active keyboard target. Current page marks the displayed document; they can refer to different links.</p>
+</details>
+
+<details>
+  <summary>Should you remove the focus outline after adding a current border? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. The two cues serve different purposes and both must remain visible.</p>
+</details>
+</section>
+<h2 id="check-your-finished-website">Check Your Finished Website</h2>
+<ol>
+<li>Compare the saved source with the chapter. Confirm that earlier pages, text, IDs, table records, form values and layout rules remain intact.</li>
+<li>Open Home, Menu and Visit at a desktop width. Compare the finished references below, allowing for local font and native-control differences.</li>
+<li>Follow the page links and hours links. Test keyboard focus, radio choices, independent checkboxes and the static form preview using fictional details.</li>
+<li>Check edited HTML with the <a href="lesson-2-5.html#check-your-html">HTML checking procedure</a>. Correct errors. A conformance check does not establish visual quality, contrast or keyboard behavior.</li>
+<li>Temporarily enlarge browser text or zoom and inspect readability. Correct accidental missing text or hidden controls. Complete breakpoint-based narrow-screen layout remains in Lesson 3-5.</li>
+</ol>
+<h2 id="connection-to-lab-7">Connection to Lab 7</h2>
+<p>Complete <span>Lab 7 — Visual &amp; Navigation Design</span> using your own completed Lab 6 website. Copy it into the next lab folder and preserve earlier submissions. Use the lab’s separate visual specification and submit one published Home URL through your <strong>course site</strong>.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://www.w3.org/WAI/tutorials/menus/structure/">W3C: Menu structure</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Styling_links">MDN: Styling links</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current">MDN: aria-current</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-visible">MDN: focus-visible</a></li>
+</ul>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>These captures show the final saved sources. Font availability, native controls and line wrapping may vary by browser.</p>
+<h3 id="home">Home</h3>
+<p><img src="figures/071.png" alt="Completed Lesson 3-4 Home"></p>
+<h3 id="menu">Menu</h3>
+<p><img src="figures/072.png" alt="Completed Lesson 3-4 Menu"></p>
+<h3 id="visit--feedback">Visit &amp; Feedback</h3>
+<p><img src="figures/073.png" alt="Completed Lesson 3-4 Visit &amp; Feedback"></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-3-3.html" rel="prev">Previous: 3-3 Typography &amp; Visual Design</a><a href="index.html">Table of Contents</a><a href="lesson-3-5.html" rel="next">Next: 3-5 Responsive Web Design</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

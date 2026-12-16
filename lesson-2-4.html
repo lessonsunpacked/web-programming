@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 2-4 Tables &amp; Data Display — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 2-4 Tables &amp; Data Display</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html" aria-current="page"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 2-4</p><h1 id="tables--data-display">Tables &amp; Data Display</h1>
+<p>In this lesson, you will replace The Commons Menu page&#39;s separate item lists with a data table. The table will let readers compare each item&#39;s category and price. You will preserve the other pages and the shared stylesheet from Lesson 2-3, then add table-specific CSS.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Represent related data using table rows, header cells, and data cells.</li>
+<li>Identify a table with a caption and associate headers with rows and columns.</li>
+<li>Organize header and body rows using <code>thead</code> and <code>tbody</code>.</li>
+<li>Apply borders, cell spacing, color, and alignment through CSS.</li>
+<li>Check the displayed table against a supplied data source.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em>.</li>
+<li>Open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>In <em><strong>Explorer</strong></em>, expand <strong><code>webdev/lessons/lesson-2-4/</code></strong>.</li>
+<li>Confirm that the supplied files match this structure.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/
+    lessons/
+        lesson-2-4/
+            content.txt
+            table-content.txt
+            index.html
+            menu.html
+            visit.html
+            css/
+                styles.css
+            img/
+                campus-lunch.png</code></pre></div>
+<p>The website starts with the completed Lesson 2-3 files. <strong><code>table-content.txt</code></strong> contains the menu data. Keep the files in this folder. If they are missing, ask your instructor for the current starter rather than editing the earlier lesson folder.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-rows-and-cells">1. Rows and Cells</h3>
+<h4 id="learn">Learn</h4>
+<p>A data table presents information whose meaning depends on relationships between rows and columns. Here, each row describes one item, while the columns identify its category and price. A table is appropriate for comparing these related values. Use semantic page regions and CSS, rather than a data table, to arrange an entire webpage&#39;s layout.</p>
+<p>The <code>table</code> element contains the table. A <code>tr</code> element groups cells into a row. A <code>th</code> element identifies a header cell, and a <code>td</code> element identifies an ordinary data cell. A <code>caption</code> names the table and belongs inside <code>table</code>, before the row groups or rows.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Open <strong><code>menu.html</code></strong>. Keep its header, navigation, <strong>Menu</strong> heading, sample-price paragraph, and footer.</li>
+<li>Inside <code>main</code>, replace the three existing menu-category sections with this initial table. Do not remove <code>main</code> itself.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">        &lt;<span class="syntax-tag">table</span>&gt;
+            &lt;<span class="syntax-tag">caption</span>&gt;The Commons menu prices&lt;/<span class="syntax-tag">caption</span>&gt;
+            &lt;<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">th</span>&gt;Item&lt;/<span class="syntax-tag">th</span>&gt;
+                &lt;<span class="syntax-tag">th</span>&gt;Category&lt;/<span class="syntax-tag">th</span>&gt;
+                &lt;<span class="syntax-tag">th</span>&gt;Price (USD)&lt;/<span class="syntax-tag">th</span>&gt;
+            &lt;/<span class="syntax-tag">tr</span>&gt;
+            &lt;<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">td</span>&gt;Breakfast wrap&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;<span class="syntax-tag">td</span>&gt;Breakfast&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;<span class="syntax-tag">td</span>&gt;$4.50&lt;/<span class="syntax-tag">td</span>&gt;
+            &lt;/<span class="syntax-tag">tr</span>&gt;
+        &lt;/<span class="syntax-tag">table</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save and preview <strong><code>menu.html</code></strong> with <strong>Live Server</strong>. The three column headings align above the first row&#39;s values. The browser displays a table structure even though the grid does not yet have visible borders. The caption names the information.</p>
+<p><a href="figures/036.png"><img src="figures/036.png" alt="The initial unstyled menu table showing its caption, three headings and the first item row" width="900" title="Open full-size reference"></a></p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<ul>
+<li><details>
+<summary>Which element groups the cells in one row? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The tr element groups the cells in one table row.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Why is a table appropriate for this menu data? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Each item has a category and price that readers compare across consistent columns.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="2-captions-and-header-relationships">2. Captions and Header Relationships</h3>
+<h4 id="learn">Learn</h4>
+<p>A table needs meaningful headers as well as a visual arrangement. <code>scope=&quot;col&quot;</code> associates a header with its column. <code>scope=&quot;row&quot;</code> associates a header with its row. These relationships help assistive technology identify the meaning of a data cell. Bold text alone does not create a header relationship.</p>
+<p>The <code>thead</code> element groups the header rows, and <code>tbody</code> groups the data rows. These groups make the source organization explicit and provide useful CSS targets. They do not replace <code>th</code>, <code>td</code>, or their relationships. This lesson uses a simple table with one header row and one row-header column. Merged cells and complex header groups are outside this exercise.</p>
+<h4 id="build">Build</h4>
+<p>Replace the initial table with this version. Keep the same caption and first item&#39;s data.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">        &lt;<span class="syntax-tag">table</span>&gt;
+            &lt;<span class="syntax-tag">caption</span>&gt;The Commons menu prices&lt;/<span class="syntax-tag">caption</span>&gt;
+            &lt;<span class="syntax-tag">thead</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"col"</span>&gt;Item&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"col"</span>&gt;Category&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"col"</span>&gt;Price (USD)&lt;/<span class="syntax-tag">th</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+            &lt;/<span class="syntax-tag">thead</span>&gt;
+            &lt;<span class="syntax-tag">tbody</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Breakfast wrap&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Breakfast&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$4.50&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+            &lt;/<span class="syntax-tag">tbody</span>&gt;
+        &lt;/<span class="syntax-tag">table</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save and inspect both the source and the browser. The row&#39;s item name now uses a header cell, while its category and price remain data cells. The row-header text may appear bold. Read the price as the intersection of the <strong>Breakfast wrap</strong> row and <strong>Price (USD)</strong> column.</p>
+<p><a href="figures/035.png"><img src="figures/035.png" alt="Menu table after adding explicit row and column headers and grouping its header and body rows" width="900" title="Open full-size reference"></a></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<ul>
+<li><details>
+<summary>What does <code>scope="row"</code> describe? <span class="answer-toggle">Show answer</span></summary>
+
+<p>It identifies a header that applies to the cells in its row.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Does placing ordinary bold text in a td create a header? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. A th element expresses the header meaning. CSS presentation alone does not create that relationship.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="3-accurate-data-rows">3. Accurate Data Rows</h3>
+<h4 id="learn">Learn</h4>
+<p>Each body row must follow the same column order. Here, the order is item, category, and price. Keep one row-header cell and two data cells in every row. A missing cell or a value placed in the wrong column can make otherwise valid markup misleading.</p>
+<p>The supplied prices use dollars with two decimal places. Preserve the stated values and categories. The table describes menu prices rather than a transaction, so a total row would not have a useful meaning here. <code>tfoot</code> can group meaningful footer rows in another table, but this table does not need one.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Open <strong><code>table-content.txt</code></strong> and compare its eight item records.</li>
+<li>In <strong><code>menu.html</code></strong>, replace only the contents between <code>&lt;tbody&gt;</code> and <code>&lt;/tbody&gt;</code> with the following rows. Keep the existing caption and header group.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Breakfast wrap&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Breakfast&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$4.50&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Berry overnight oats&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Breakfast&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$3.50&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Harvest bowl&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Lunch&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$7.50&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Chicken melt&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Lunch&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$8.00&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Roasted veggie sandwich&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Lunch&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$6.50&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Tomato soup&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Sides &amp;amp; drinks&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$3.00&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Cold brew&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Sides &amp;amp; drinks&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$3.00&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;
+                &lt;<span class="syntax-tag">tr</span>&gt;
+                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"row"</span>&gt;Citrus iced tea&lt;/<span class="syntax-tag">th</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;Sides &amp;amp; drinks&lt;/<span class="syntax-tag">td</span>&gt;
+                    &lt;<span class="syntax-tag">td</span>&gt;$2.50&lt;/<span class="syntax-tag">td</span>&gt;
+                &lt;/<span class="syntax-tag">tr</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save and count eight data rows. Compare every item, category, and price with <strong><code>table-content.txt</code></strong>. Check that every row contains three cells. An ampersand in a category appears as <code>&amp;amp;</code> in the source and as <code>&amp;</code> in the browser.</p>
+<p><a href="figures/033.png"><img src="figures/033.png" alt="Menu table containing all eight supplied item records before adding table styling" width="900" title="Open full-size reference"></a></p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<ul>
+<li><details>
+<summary>How many cells belong in each body row for this table? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Each row has three cells: one item header, one category cell, and one price cell.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Why does this example omit a total row? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The rows list independent menu prices. Their sum does not describe a purchase or another meaningful total.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="4-readable-table-styling">4. Readable Table Styling</h3>
+<h4 id="learn">Learn</h4>
+<p>Table CSS changes presentation while the HTML retains its meaning. <code>border-collapse: collapse</code> combines adjoining cell borders. The <code>border</code> shorthand gives a width, line style, and color. <code>padding</code> adds space inside a cell between its content and border. <code>0.5rem</code> is half the root element&#39;s font size. This introduces cell spacing for the table; the full box model follows in Unit 3.</p>
+<p>A grouped <code>th, td</code> selector applies shared cell styles. A <code>thead</code> rule can supply a header-group background and an inherited text color. A caption remains associated with its table when you style it.</p>
+<h4 id="build">Build</h4>
+<p>Open <strong><code>css/styles.css</code></strong>. Keep every existing Lesson 2-3 rule and add this code at the end.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-css">
+/* Style data tables without changing their HTML meaning. */
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #9baab8;
+    padding: 0.5rem;
+    text-align: left;
+}
+
+thead {
+    background-color: #17345d;
+    color: #ffffff;
+}
+
+caption {
+    font-weight: bold;
+    text-align: left;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save and refresh Menu. The cells have a single border grid and space around their content. The header group has a navy background with white text. The caption is bold and left-aligned. The table stays only as wide as its content requires; the exercise does not set a page-layout width.</p>
+<p><a href="figures/037.png"><img src="figures/037.png" alt="Menu table after applying a collapsed border grid, cell padding, readable header colors and caption styling" width="900" title="Open full-size reference"></a></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<ul>
+<li><details>
+<summary>What does cell padding separate? <span class="answer-toggle">Show answer</span></summary>
+
+<p>It adds space inside the cell between its content and border.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Do the CSS header colors replace the need for th and scope? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. The HTML still supplies the table’s header relationships. Color changes presentation.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="5-column-alignment-and-review">5. Column Alignment and Review</h3>
+<h4 id="learn">Learn</h4>
+<p>Alignment can make values easier to compare. This table uses right alignment for its prices while keeping item names and categories left-aligned. A shared class connects the price heading and each price data cell with one CSS rule. The class does not replace the cells&#39; header or data meaning.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>In <strong><code>menu.html</code></strong>, add <code>class=&quot;price&quot;</code> to the <strong>Price (USD)</strong> header. Keep its scope attribute.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                    &lt;<span class="syntax-tag">th</span> <span class="syntax-attribute">scope</span>=<span class="syntax-value">"col"</span> <span class="syntax-attribute">class</span>=<span class="syntax-value">"price"</span>&gt;Price (USD)&lt;/<span class="syntax-tag">th</span>&gt;</code></pre></div>
+<ol start="2">
+<li>Add <code>class=&quot;price&quot;</code> to the price <code>td</code> in each of the eight body rows. For example, the first row&#39;s price becomes the following cell.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                    &lt;<span class="syntax-tag">td</span> <span class="syntax-attribute">class</span>=<span class="syntax-value">"price"</span>&gt;$4.50&lt;/<span class="syntax-tag">td</span>&gt;</code></pre></div>
+<ol start="3">
+<li>Add this rule at the end of <strong><code>css/styles.css</code></strong>.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">
+/* Align the price heading and its values together. */
+.price {
+    text-align: right;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Save both files. The price heading and all eight values align to the right edge of their column. Compare the table with its data source one final time. Open Home and Visit to confirm that their shared styles, navigation, photograph, and hours target still work.</p>
+<p><a href="figures/032.png"><img src="figures/032.png" alt="Finished menu table showing consistent right alignment for the price heading and all eight prices" width="900" title="Open full-size reference"></a></p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<ul>
+<li><details>
+<summary>Which cells need the price class for consistent column alignment? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The Price (USD) column header and every price data cell need the class.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Does text alignment change the stored price values? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. It changes how the existing text appears within the cells.</p>
+
+</details></li>
+</ul>
+</section>
+<h2 id="check-your-finished-pages">Check Your Finished Pages</h2>
+<ul>
+<li><input disabled="" type="checkbox"> Menu has one table with a meaningful caption, one header group, and one body group.</li>
+<li><input disabled="" type="checkbox"> The header group contains three column headers with <code>scope=&quot;col&quot;</code>.</li>
+<li><input disabled="" type="checkbox"> Each of the eight body rows begins with an item header using <code>scope=&quot;row&quot;</code>.</li>
+<li><input disabled="" type="checkbox"> Every row preserves the correct item, category, and price.</li>
+<li><input disabled="" type="checkbox"> The border grid, cell padding, header colors, caption, and price alignment apply through the shared stylesheet.</li>
+<li><input disabled="" type="checkbox"> All three website pages retain their navigation and existing content outside the replaced menu lists.</li>
+<li><input disabled="" type="checkbox"> Keyboard link activation still works, and Home&#39;s photograph and hours target remain available.</li>
+</ul>
+<p>Check the three HTML pages using the HTML-checking procedure from <a href="lesson-2-2.html#check-your-html">Lesson 2-2</a>. Correct markup errors, then review the data separately. A conformance checker cannot determine whether you copied the correct price.</p>
+<p>If the grid has double borders, inspect the <code>border-collapse</code> declaration. If one price is left-aligned, inspect that cell&#39;s class. If the header text is difficult to read, verify both its background and text color. This simple table may exceed a narrow window. Responsive table techniques belong to later work and are not required here.</p>
+<h2 id="apply-your-skills">Apply Your Skills</h2>
+<p>Complete <span>Lab 4 — CSS Fundamentals &amp; Tables</span> using your completed Lab 3 The Commons website and Lab 4&#39;s daily menu data. Keep this lesson&#39;s menu table as your practice reference.</p>
+<h2 id="further-reading">Further Reading</h2>
+<p>See <a href="https://www.w3.org/WAI/tutorials/tables/two-headers/">W3C WAI&#39;s guidance for tables with row and column headers</a> for the meaning of scope and the relationships demonstrated here.</p>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p><a href="figures/034.png"><img src="figures/034.png" alt="Completed The Commons Menu page showing its navigation, captioned eight-row data table, header relationships and table styling" width="900" title="Open full-size reference"></a></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-2-3.html" rel="prev">Previous: 2-3 CSS Fundamentals</a><a href="index.html">Table of Contents</a><a href="lesson-2-5.html" rel="next">Next: 2-5 Forms &amp; User Input</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

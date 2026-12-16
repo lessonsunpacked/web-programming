@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 4-2 Form Validation — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 4-2 Form Validation</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html" aria-current="page"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 4-2</p><h1 id="form-validation">Form Validation</h1>
+<p>Continue <strong>The Commons</strong> from the completed Lesson 4-1 website. Add clear native validation to the existing fictional feedback preview without introducing a backend. Preserve earlier content, visual design, navigation, menu data and form behavior except for the explicit changes below.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Apply native required, length and numeric constraints to the existing form.</li>
+<li>Provide visible requirements and preserve explicit labels.</li>
+<li>Test invalid and valid cases through actual user input.</li>
+<li>Distinguish client validation from processing, storage and security.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em> and open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>Expand <strong><code>webdev/lessons/lesson-4-2/</code></strong> in <em><strong>Explorer</strong></em>. Its starter matches the completed Lesson 4-1 website plus <strong><code>validation-4-2.txt</code></strong>.</li>
+<li>Read the new reference. Right-click <strong><code>index.html</code></strong> and choose <em><strong>Open with Live Server</strong></em>. Check all three pages before editing.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/lessons/lesson-4-2/
+    accessibility-4-1.txt
+    content.txt
+    css/styles.css
+    form-content.txt
+    img/campus-lunch.png
+    index.html
+    layout-3-1.txt
+    layout-3-2.txt
+    menu.html
+    navigation-3-4.txt
+    responsive-3-5.txt
+    table-content.txt
+    validation-4-2.txt
+    visit.html
+    visual-3-3.txt</code></pre></div>
+<p>If the folder is missing, ask your instructor for the current course files. Keep the existing workspace and repository. New files introduced later in this chapter are created at their stated step. Reference text files support the lesson; they do not replace its explanation and checks.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-required-fields-and-clear-labels">1. Required Fields and Clear Labels</h3>
+<h4 id="learn">Learn</h4>
+<p>Validation checks whether entered data satisfies stated rules. HTML provides native constraints before a form is submitted. Start with required text and a required selection. A select’s initial option has an empty value, so it can prompt the user without satisfying a required choice.</p>
+<p>Make requirements visible in the labels as well as declaring them in HTML. Keep the existing explicit label associations, names and option values. Native browser messages may differ by browser and language. A required field does not verify that a fictional name is true, and client-side checks do not provide server-side security.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>In <strong><code>visit.html</code></strong>, replace the Practice name label and input with the fragments below.</li>
+<li>Replace the Meal category label and select opening tag. Keep all existing options.</li>
+<li>Save, leave both fields empty and activate Preview form data.</li>
+</ol>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;label for=&quot;visitor&quot;&gt;Practice name&lt;/label&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"visitor"</span>&gt;Practice name (required)&lt;/<span class="syntax-tag">label</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;input type=&quot;text&quot; id=&quot;visitor&quot; name=&quot;visitor&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"text"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"visitor"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"visitor"</span> required&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;label for=&quot;meal&quot;&gt;Meal category&lt;/label&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"meal"</span>&gt;Meal category (required)&lt;/<span class="syntax-tag">label</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;select id=&quot;meal&quot; name=&quot;meal&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">select</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"meal"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"meal"</span> required&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The browser prevents the empty form from navigating and identifies a required field. The default category prompt remains an empty choice rather than a valid category.</p>
+<p><img src="figures/099.png" alt="Required Fields and Clear Labels shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<details>
+  <summary>Does the empty prompt satisfy a required select? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Its empty value leaves the required selection missing.</p>
+</details>
+
+<details>
+  <summary>Do required fields prove that submitted information is true? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. They check presence, not truth or server-side safety.</p>
+</details>
+</section>
+<h3 id="2-text-length-and-visible-instructions">2. Text Length and Visible Instructions</h3>
+<h4 id="learn">Learn</h4>
+<p>Length constraints help keep a short practice response within the expected range. Minlength sets the minimum for a nonempty user-entered value; required also rejects an empty value. Maxlength limits user entry to the stated maximum. These attributes count UTF-16 code units, so some characters can count as more than one unit. Use simple fictional English text in this exercise.</p>
+<p>Keep the text requirements visible before submission. Do not use a name pattern that excludes legitimate real names. These practice limits describe an exercise, not a real identity check. Native validation does not evaluate whether comments are meaningful, accurate or free of whitespace.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Add the stated length limits to the existing name input and update its label.</li>
+<li>Make Comments required, apply its length limits and update its label. Preserve aria-describedby.</li>
+<li>Type one character for the name or fewer than ten comment characters and attempt the preview. Then test acceptable text.</li>
+</ol>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;label for=&quot;visitor&quot;&gt;Practice name (required)&lt;/label&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"visitor"</span>&gt;Practice name (required; 2–30 characters)&lt;/<span class="syntax-tag">label</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;input type=&quot;text&quot; id=&quot;visitor&quot; name=&quot;visitor&quot; required&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"text"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"visitor"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"visitor"</span> required <span class="syntax-attribute">minlength</span>=<span class="syntax-value">"2"</span> <span class="syntax-attribute">maxlength</span>=<span class="syntax-value">"30"</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;label for=&quot;comments&quot;&gt;Comments&lt;/label&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"comments"</span>&gt;Comments (required; 10–200 characters)&lt;/<span class="syntax-tag">label</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;textarea id=&quot;comments&quot; name=&quot;comments&quot; rows=&quot;3&quot; cols=&quot;24&quot; aria-describedby=&quot;feedback-help&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">textarea</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"comments"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"comments"</span> <span class="syntax-attribute">rows</span>=<span class="syntax-value">"3"</span> <span class="syntax-attribute">cols</span>=<span class="syntax-value">"24"</span> <span class="syntax-attribute">aria-describedby</span>=<span class="syntax-value">"feedback-help"</span> required <span class="syntax-attribute">minlength</span>=<span class="syntax-value">"10"</span> <span class="syntax-attribute">maxlength</span>=<span class="syntax-value">"200"</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The browser blocks user-entered text below the stated minimum. It also limits typing at each maximum. Visible labels explain the requirements before an error occurs.</p>
+<p><img src="figures/100.png" alt="Text Length and Visible Instructions shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<details>
+  <summary>Does minlength alone make an empty optional field required? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Add required when an empty value must also be rejected.</p>
+</details>
+
+<details>
+  <summary>Do these limits judge the meaning of a response? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. They check length, not the quality or truth of the text.</p>
+</details>
+</section>
+<h3 id="3-a-required-radio-group">3. A Required Radio Group</h3>
+<h4 id="learn">Learn</h4>
+<p>Radio buttons with the same name form one mutually exclusive group. Requiring a member makes a selection necessary for that group. This practice places required on the first radio input and identifies the requirement in the legend. Both options remain available and retain their original values.</p>
+<p>Checkboxes behave differently: each checked box is an independent choice. Do not add required to every optional interest checkbox, because doing so would force every box to be selected. Group meaning and visible instructions matter as much as the attribute itself.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Update the Visit frequency legend and the first radio input as shown.</li>
+<li>Keep both Menu interests checkboxes optional.</li>
+<li>Fill the other required fields, leave the radio group unanswered and attempt the preview. Then select either radio option.</li>
+</ol>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;legend&gt;Visit frequency&lt;/legend&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">legend</span>&gt;Visit frequency (required)&lt;/<span class="syntax-tag">legend</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;input type=&quot;radio&quot; id=&quot;first-visit&quot; name=&quot;frequency&quot; value=&quot;first&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">&lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"radio"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"first-visit"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"frequency"</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">"first"</span> required&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The browser requires one frequency choice. Choosing either option satisfies the group, and checking an interest does not satisfy or replace that radio selection.</p>
+<p><img src="figures/098.png" alt="A Required Radio Group shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<details>
+  <summary>Does requiring one same-name radio force that specific option? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Either selection in the group satisfies the required choice.</p>
+</details>
+
+<details>
+  <summary>Should every optional interest checkbox be required? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. That would force all those independent boxes to be selected.</p>
+</details>
+</section>
+<h3 id="4-numeric-range-and-step">4. Numeric Range and Step</h3>
+<h4 id="learn">Learn</h4>
+<p>A number input can apply a minimum, maximum and step. This practice adds a fictional party-size field with whole-number values from one through six. A step of one accepts the integer sequence based on the minimum. An empty value still needs required if it is mandatory.</p>
+<p>Keep the new input explicitly labeled and name it so that a valid value participates in the existing GET preview. This new field is an instructional value, not a reservation, order or capacity guarantee. The website still has no processing service. Do not request real personal details.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Add the labeled paragraph below immediately before the existing frequency fieldset in <strong><code>visit.html</code></strong>.</li>
+<li>Save and test an empty value, 0, 7, 1.5 and a valid value such as 3. Fill all earlier required controls while isolating this check.</li>
+</ol>
+<p>Replace the matching existing fragment in <strong><code>visit.html</code></strong>. The existing target is <code>&lt;fieldset id=&quot;frequency-group&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                &lt;<span class="syntax-tag">p</span>&gt;
+                    &lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"party"</span>&gt;Practice party size (required; 1–6 people)&lt;/<span class="syntax-tag">label</span>&gt;&lt;<span class="syntax-tag">br</span>&gt;
+                    &lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"number"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"party"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"party"</span> <span class="syntax-attribute">min</span>=<span class="syntax-value">"1"</span> <span class="syntax-attribute">max</span>=<span class="syntax-value">"6"</span> <span class="syntax-attribute">step</span>=<span class="syntax-value">"1"</span> required&gt;
+                &lt;/<span class="syntax-tag">p</span>&gt;
+                &lt;<span class="syntax-tag">fieldset</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"frequency-group"</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The browser rejects a missing, out-of-range or off-step party size. A valid whole number is included as party in the preview query.</p>
+<p><img src="figures/097.png" alt="Numeric Range and Step shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<details>
+  <summary>Which values satisfy min=&quot;1&quot;, max=&quot;6&quot; and step=&quot;1&quot;? <span class="answer-toggle">Show answer</span></summary>
+  <p>The whole numbers 1 through 6, when the required field is not empty.</p>
+</details>
+
+<details>
+  <summary>Does entering a valid party size create a reservation? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. This remains a fictional static form preview.</p>
+</details>
+</section>
+<h3 id="5-feedback-states-and-the-valid-preview">5. Feedback States and the Valid Preview</h3>
+<h4 id="learn">Learn</h4>
+<p>A useful validation check includes both rejection and recovery. Native messages identify constraints when submission is attempted. A focused invalid control can also receive a border cue, while its label and the browser’s explanation provide information beyond color. Preserve the visible keyboard outline and all earlier help.</p>
+<p>After every requirement is satisfied, the same static GET preview is allowed to navigate. Query values appear in the address, but the page does not process, store or deliver them. Values do not automatically repopulate the form after reload. Client checks can be bypassed, so a real application also needs appropriate server-side validation and processing.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the focus-invalid CSS below.</li>
+<li>Test the invalid cases from all earlier concepts through typing and actual submission attempts. Correct each case.</li>
+<li>Use Sample Visitor, lunch, A useful practice comment., Returning visitor and party size 3 for a valid preview. Check either or both optional interests. Inspect the resulting query values.</li>
+</ol>
+<p>Append this rule block to <strong><code>css/styles.css</code></strong>.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Add a focused invalid-state cue without removing keyboard focus. */
+input:focus:invalid, select:focus:invalid, textarea:focus:invalid {
+    border: 2px solid #9b1c1c;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>A focused invalid field has a red border while retaining its focus outline. Invalid submissions remain on the form; valid fictional values navigate to the same Visit page and appear in its query.</p>
+<p><img src="figures/101.png" alt="Feedback States and the Valid Preview shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<details>
+  <summary>Does a successful native validation check mean staff received feedback? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It only permits this static preview navigation.</p>
+</details>
+
+<details>
+  <summary>Are client-side constraints a replacement for server validation? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. A real service must validate and process data on the server as appropriate.</p>
+</details>
+</section>
+<h2 id="check-your-finished-website">Check Your Finished Website</h2>
+<ol>
+<li>Compare the saved source with this chapter and the new specification. Check filenames, selectors, IDs, nesting and local paths.</li>
+<li>Follow Home, Menu, Visit and the hours links. Confirm the original image, menu records and earlier design remain intact.</li>
+<li>Inspect all pages at 320px, 390px and 1280px. Check the table’s local scrolling region, readable content and the primary navigation states. Recheck the appropriate breakpoint boundary from Lesson 3-5.</li>
+<li>Use the keyboard through the available skip link, ordinary links, table region and form controls. Test radio exclusivity, optional checkboxes and the fictional preview. In Lesson 4-2 and later, include all required constraints and the new numeric field.</li>
+<li>Check edited HTML using the <a href="lesson-2-5.html#check-your-html">HTML checking procedure</a>. A conformance result does not establish every visual, keyboard or assistive-technology behavior.</li>
+</ol>
+<p>A native or automated check is one source of evidence. Full accessibility review, screen-reader listening tests and real student publication remain separate requirements. Use fictional values throughout this static form.</p>
+<h2 id="connection-to-lab-9">Connection to Lab 9</h2>
+<p>Complete <span>Lab 9 — Web Accessibility &amp; Input Validation</span> using your own completed Lab 8 The Commons website. Copy it into the next lab folder and preserve earlier submissions. Use the lab’s independent specification and submit one published Home URL through your <strong>course site</strong>.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation">MDN: Client-side form validation</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation">MDN: Constraint validation</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number">MDN: Number input</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:invalid">MDN: invalid selector</a></li>
+</ul>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>These captures show the final local files. Browser defaults, fonts, native validation messages and controls can vary. They do not establish public publication or accessibility certification.</p>
+<h3 id="home">Home</h3>
+<p><img src="figures/094.png" alt="Completed Lesson 4-2 Home"></p>
+<h3 id="menu">Menu</h3>
+<p><img src="figures/095.png" alt="Completed Lesson 4-2 Menu"></p>
+<h3 id="visit--feedback">Visit &amp; Feedback</h3>
+<p><img src="figures/096.png" alt="Completed Lesson 4-2 Visit &amp; Feedback"></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-4-1.html" rel="prev">Previous: 4-1 Web Usability &amp; Accessibility</a><a href="index.html">Table of Contents</a><a href="lesson-4-3.html" rel="next">Next: 4-3 JavaScript Fundamentals &amp; Events</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 1-1 Development Environment — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 1-1 Development Environment</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html" aria-current="page"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 1-1</p><h1 id="development-environment">Development Environment</h1>
+<p>A development environment provides the tools used to create, organize, and maintain a website. This lesson explains the tools, the relationship between local and online repositories, and the purpose of a saved workspace. The setup itself takes place in Lab 1.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Explain the roles of VS Code, Git, and GitHub in web development.</li>
+<li>Explain how extensions add features to VS Code and why it needs Git.</li>
+<li>Distinguish a template, a repository you own, and its local clone.</li>
+<li>Interpret a file path and distinguish a workspace file from a project folder.</li>
+</ul>
+<h2 id="how-this-lesson-connects-to-the-lab">How this lesson connects to the lab</h2>
+<p>This chapter explains the tools and file organization. <span>Lab 1 — Workspace Setup</span> contains the installation, repository, clone, and saved-workspace steps. Its only submission is your VS Code screenshot.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-the-development-workspace">1. The development workspace</h3>
+<h4 id="learn">Learn</h4>
+<p><strong>Visual Studio Code (VS Code)</strong> is a code editor used to create and edit project files. <strong>Git</strong> is a version control system that records changes to those files. <strong>GitHub</strong> hosts Git repositories online and supports collaboration and synchronization.</p>
+<p>A <strong>repository</strong> contains project files and their version history. Your course repository will have a remote copy on GitHub and a local clone on your computer. You will open the local clone in VS Code to complete your work.</p>
+<h4 id="observe">Observe</h4>
+<p>Explorer shows the files in the folder you open. Extensions manages editor add-ons. Source Control shows changes that Git can track. The terminal accepts commands.</p>
+<p><a href="figures/001.png"><img src="figures/001.png" alt="Illustration of the relationship among GitHub, the local course repository, and VS Code" width="560" title="Open full-size reference"></a></p>
+<p>You edit files in the local repository. Git tracks their versions, and GitHub stores the commits you push.</p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<ul>
+<li><details>
+<summary>Which tool edits your local files? <span class="answer-toggle">Show answer</span></summary>
+
+<p>VS Code is the code editor used to edit files in your local repository.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Which service stores the online repository? <span class="answer-toggle">Show answer</span></summary>
+
+<p>GitHub hosts the remote repository online.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Does opening GitHub in a browser open the local folder in VS Code? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. GitHub in a browser shows the remote repository. Open the local clone separately in VS Code.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="2-extensions-and-git">2. Extensions and Git</h3>
+<h4 id="learn">Learn</h4>
+<p>An <strong>extension</strong> adds functionality to VS Code. VS Code uses a separate Git installation for version control. Git must be available on the computer for VS Code’s Git features to work. Lab 1 includes this installation check.</p>
+<h4 id="observe">Observe</h4>
+<p>Live Server provides a local website preview. HTML CSS Support adds completion suggestions, Auto Rename Tag keeps matching tag names aligned, and Prettier formats code. These extensions help the editor; they do not replace Git.</p>
+<p>Git records an author name and email with commits. This <strong>commit identity</strong> is separate from <strong>authentication</strong>, which verifies the account used to access GitHub. Knowing a name and email does not sign someone in. A Git version number indicates that the computer can run Git; Lab 1 provides the exact commands.</p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<ul>
+<li><details>
+<summary>What result confirms that the terminal can run Git? <span class="answer-toggle">Show answer</span></summary>
+
+<p>A successful <code>git --version</code> command displays the installed Git version.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Does configuring your Git email authenticate you to GitHub? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. The email setting identifies the author of commits. Authentication to GitHub is a separate process.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="3-the-course-repository-and-local-clone">3. The course repository and local clone</h3>
+<h4 id="learn">Learn</h4>
+<p>The <a href="https://github.com/nakarapunchai/web-dev-student">course template</a> contains the initial files and folder structure for your coursework. A repository created from the template belongs to the account that creates it; the template supplies its initial files. <strong>Cloning</strong> creates a local copy of the repository and configures its connection to the remote repository.</p>
+<p>In examples, <code>username</code> means your GitHub username and <code>webdev</code> is the example repository name. Use your actual repository name if it differs.</p>
+<h4 id="observe">Observe</h4>
+<p>In a cloned repository, Explorer displays the local course files. Cloning creates both the local Git repository and its connection to the remote, normally named <code>origin</code>. Initializing Git again is unnecessary.</p>
+<p>Your online repository has a URL such as <code>https://github.com/username/webdev</code>. Your local repository is a folder on your computer. A saved local change does not appear online until you commit and push it.</p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<ul>
+<li><details>
+<summary>Whose account should own the repository you clone? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Your own GitHub account should own the course repository created from the course template.</p>
+
+</details>
+</li>
+<li><details>
+<summary>Why should you avoid running <code>git init</code> again inside this clone? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Cloning already creates a local Git repository and configures its connection to <code>origin</code>. You do not need to initialize it again.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="4-repository-structure-and-saved-workspaces">4. Repository structure and saved workspaces</h3>
+<h4 id="learn">Learn</h4>
+<p>A <strong>file path</strong> identifies a file’s location within a folder structure. The top-level directory of a repository is its <strong>root</strong>. The relative path <code>css/style.css</code> identifies <code>style.css</code> inside the root-level <code>css</code> directory.</p>
+<p>A VS Code workspace file stores the folder or folders to reopen. It is not a replacement for your repository and does not move your project files.</p>
+<h4 id="observe">Observe</h4>
+<p>Explorer displays the same course repository and its files. The root stylesheet formats the course landing page. Each lesson website maintains its own image and stylesheet directories.</p>
+<p>Your saved workspace should reopen the same course repository and display its files in Explorer.</p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<ul>
+<li><details>
+<summary>Is <code>css/style.css</code> at the repository root the same file as <code>labs/lab-2/css/styles.css</code>? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. <code>css/style.css</code> is inside the root-level <code>css</code> folder. <code>labs/lab-2/css/styles.css</code> is a different file inside the Lab 2 folder.</p>
+
+</details>
+</li>
+<li><details>
+<summary>If you reopen the workspace, which folder should Explorer show? <span class="answer-toggle">Show answer</span></summary>
+
+<p>Explorer should show the same local course repository that you saved in the workspace.</p>
+
+</details></li>
+</ul>
+</section>
+<h2 id="putting-it-together">Putting it together</h2>
+<p>The online repository belongs to your GitHub account. Its clone is the actual project folder on your computer. VS Code displays that folder, and the saved <code>webdev.code-workspace</code> file remembers which folder to reopen.</p>
+<p>In the course examples, the repository is <code>webdev/</code>. The workspace file sits outside it. A workspace label above a folder in Explorer does not create a second nested directory.</p>
+<p>The practical task and screenshot submission are in <span>Lab 1 — Workspace Setup</span>.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://code.visualstudio.com/docs/getstarted/overview">VS Code: getting started</a></li>
+<li><a href="https://git-scm.com/book/en/v2/Getting-Started-First-Time-Git-Setup">Git: first-time setup</a></li>
+<li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template">GitHub: creating a repository from a template</a></li>
+</ul>
+<h2 id="workspace-reference">Workspace reference</h2>
+<p>This illustration shows the expected organization after Lab 1. It is a reference, not a screenshot to submit.</p>
+<p><a href="figures/002.svg"><img src="figures/002.svg" alt="Completed workspace with setup checks" width="560" title="Open full-size reference"></a></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="how-to-use.html" rel="prev">Previous: How to Use This Book</a><a href="index.html">Table of Contents</a><a href="lesson-1-2.html" rel="next">Next: 1-2 Git &amp; GitHub Workflow</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

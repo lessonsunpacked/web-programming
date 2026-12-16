@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 1-3 Web Foundations &amp; Publishing — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 1-3 Web Foundations &amp; Publishing</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html" aria-current="page"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 1-3</p><h1 id="web-foundations--publishing">Web Foundations &amp; Publishing</h1>
+<p>A website needs more than files on your computer: visitors need a service that can deliver those files over the internet. This lesson explains browsers, web servers, hosting, and public addresses. <span>Lab 2 — Website Publishing</span> contains the steps for publishing the supplied Solar System website.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Explain the roles of a browser, web server, and hosting service.</li>
+<li>Distinguish a local preview, a GitHub repository, and a public website.</li>
+<li>Identify the hostname and path in a website URL.</li>
+<li>Explain why this course uses GitHub Pages and how deployment differs from pushing a commit.</li>
+</ul>
+<h2 id="how-this-lesson-connects-to-the-lab">How this lesson connects to the lab</h2>
+<p>This chapter uses the Solar System website as an example. You do not need to download, edit, or publish files while reading. Lab 2 provides the file preparation, page edit, Git workflow, Pages settings, and URL submission in one place.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-browsers-and-web-servers">1. Browsers and web servers</h3>
+<h4 id="learn">Learn</h4>
+<p>A <strong>browser</strong>, such as Safari, Chrome, or Firefox, requests and displays web content. A <strong>web server</strong> is software that responds to requests for web resources, running on a computer connected to a network.</p>
+<p>For a simple page, the browser requests an HTML document. It also requests the stylesheets and images that document references. The server sends the files, and the browser combines them into the displayed page.</p>
+<p>A <strong>local preview</strong> uses files on your own computer. Live Server provides a local web server for checking a website during development. A local preview is different from a public website hosted for visitors on the internet.</p>
+<h4 id="observe">Observe</h4>
+<p>The Solar System Home page uses an HTML document, a shared CSS file, and an image. The browser needs access to all of those files. A working heading alone does not establish that the image, styling, or other pages are available.</p>
+<p>A local address might begin with <code>http://127.0.0.1:5500/</code> or use <code>localhost</code>. On another person&#39;s computer, localhost refers to that person&#39;s computer. It is not a public address for your website.</p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<ul>
+<li><details>
+<summary>Can a classmate use your localhost address to visit your public website? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. Localhost refers to the computer making the request. A public website needs an accessible hosting service and its public URL.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="2-hosting-and-our-course-provider">2. Hosting and our course provider</h3>
+<h4 id="learn">Learn</h4>
+<p><strong>Web hosting</strong> provides the infrastructure and service that keep website files available for browsers to request over the internet. A <strong>hosting provider</strong> operates that service. Keeping the only copy of a site on a laptop does not make it a reliably available public website.</p>
+<p>Many hosting services are available. Examples include <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>, <a href="https://www.netlify.com/">Netlify</a>, and <a href="https://www.cloudflare.com/products/pages/">Cloudflare Pages</a>. Providers differ in the kinds of sites they support, deployment options, and service limits. These are examples, not extra accounts to create for this course.</p>
+<p><strong>In this course, we use GitHub Pages to host our static websites.</strong> GitHub Pages publishes HTML, CSS, JavaScript, and other website assets from a GitHub repository. Its hosting infrastructure serves the published files to visitors&#39; browsers.</p>
+<p>A <strong>static website</strong> delivers prepared files rather than generating each page through application code on the server. Static sites can still use JavaScript in the browser. GitHub Pages does not run a custom server application or database for our website.</p>
+<h4 id="observe">Observe</h4>
+<p>GitHub and GitHub Pages have related but different roles:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Role in this course</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GitHub repository</td>
+<td>Stores source files and their Git version history</td>
+</tr>
+<tr>
+<td>GitHub Pages</td>
+<td>Hosts and serves the published website to visitors</td>
+</tr>
+</tbody></table>
+<p>The course workflow is <strong>edit locally → commit and push to GitHub → deploy through GitHub Pages → visit the website</strong>. We do not install a public web server on each student&#39;s computer.</p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<ul>
+<li><details>
+<summary>Which service hosts the public course website: the repository file view or GitHub Pages? <span class="answer-toggle">Show answer</span></summary>
+
+<p>GitHub Pages hosts and serves the public website. The repository file view shows the source files and version history.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="3-urls-hostnames-and-paths">3. URLs, hostnames, and paths</h3>
+<h4 id="learn">Learn</h4>
+<p>A <strong>URL</strong> identifies a resource. In this example:</p>
+<div class="code-block"><pre tabindex="0"><code class="language-text">https://username.github.io/webdev/labs/lab-2/</code></pre></div>
+<ul>
+<li><code>https</code> is the scheme used to access the resource.</li>
+<li><code>username.github.io</code> is the hostname.</li>
+<li><code>/webdev/labs/lab-2/</code> is the path.</li>
+</ul>
+<p>A <strong>domain name</strong> is a human-readable name used in internet addressing. <code>github.io</code> is a domain name; the hostname <code>username.github.io</code> includes the account&#39;s subdomain. A separate purchased domain is not needed for this course example.</p>
+<p>The example is a GitHub Pages project site: <code>webdev</code> is the repository name and <code>labs/lab-2</code> is the website path inside it. In actual student addresses, the username and repository name must match that student&#39;s account and repository.</p>
+<h4 id="observe">Observe</h4>
+<table>
+<thead>
+<tr>
+<th>Address</th>
+<th>What it opens</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>http://127.0.0.1:5500/labs/lab-2/</code></td>
+<td>A local development preview; the port can vary</td>
+</tr>
+<tr>
+<td><code>https://github.com/username/webdev</code></td>
+<td>The repository and source files on GitHub</td>
+</tr>
+<tr>
+<td><code>https://username.github.io/webdev/</code></td>
+<td>The published course landing page at the repository root</td>
+</tr>
+<tr>
+<td><code>https://username.github.io/webdev/labs/lab-2/</code></td>
+<td>The published Solar System website</td>
+</tr>
+</tbody></table>
+<p>A folder&#39;s <code>index.html</code> is its default page. The root <code>webdev/index.html</code> and <code>webdev/labs/lab-2/index.html</code> are different files with different public paths.</p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<ul>
+<li><details>
+<summary>Why might the Pages root address open the course landing page instead of Solar System? <span class="answer-toggle">Show answer</span></summary>
+
+<p>The root address serves the repository-root index.html. The Solar System website is in the labs/lab-2 subfolder, so its public address includes /labs/lab-2/.</p>
+
+</details></li>
+</ul>
+</section>
+<h3 id="4-publishing-and-deployment">4. Publishing and deployment</h3>
+<h4 id="learn">Learn</h4>
+<p><strong>Publishing</strong> makes a website available to visitors. <strong>Deployment</strong> is the process that puts a particular version of website files into the hosting environment.</p>
+<p>Saving changes a local file. A commit records selected changes in local history, and Push sends commits to GitHub. GitHub Pages then needs a successful deployment before visitors can see the new version. These are separate stages.</p>
+<p>For this course&#39;s branch-based publication, the source is the repository&#39;s <code>main</code> branch and root folder. The root includes an empty <code>.nojekyll</code> marker so Pages serves the supplied static files without Jekyll processing. The exact preparation and settings are in Lab 2.</p>
+<h4 id="observe">Observe</h4>
+<p>Suppose the local Home page says <strong>Our Solar System</strong>, while the public page still says <strong>Solar System</strong>. The change may not have been committed or pushed, or the latest deployment may still be pending or failed. The browser may also be showing an older cached copy.</p>
+<p>A complete website check uses the actual public URL after successful deployment and includes the linked planet pages, images, and styling. A screenshot of a local preview cannot establish that the public site works.</p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<ul>
+<li><details>
+<summary>Does a successful Push prove that the latest website version is already public? <span class="answer-toggle">Show answer</span></summary>
+
+<p>No. Push confirms that commits reached the remote repository. The Pages deployment must also succeed, and the public website must display the intended version.</p>
+
+</details></li>
+</ul>
+</section>
+<h2 id="putting-it-together">Putting it together</h2>
+<p>The browser is the visitor&#39;s client. The hosting service provides the web-serving infrastructure. GitHub stores the course source files, and GitHub Pages hosts the public static website. The public URL identifies which published page the browser requests.</p>
+<p><span>Lab 2 — Website Publishing</span> applies these ideas and asks for one working public Solar System URL.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages: what it publishes</a></li>
+<li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Pages: publishing sources</a></li>
+</ul>
+<h2 id="website-reference">Website reference</h2>
+<p>This browser capture shows the supplied Solar System Home page with the heading used in Lab 2. The appearance of a page does not identify whether it is local or public; its address and deployment status matter too.</p>
+<p><a href="figures/010.png"><img src="figures/010.png" alt="Solar System Home page with Our Solar System heading, planet navigation, and its supplied image" width="560" title="Open full-size reference"></a></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-1-2.html" rel="prev">Previous: 1-2 Git &amp; GitHub Workflow</a><a href="index.html">Table of Contents</a><a href="lesson-2-1.html" rel="next">Next: 2-1 HTML Fundamentals</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

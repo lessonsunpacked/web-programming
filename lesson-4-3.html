@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 4-3 JavaScript Fundamentals &amp; Events — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 4-3 JavaScript Fundamentals &amp; Events</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html" aria-current="page"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 4-3</p><h1 id="javascript-fundamentals--events">JavaScript Fundamentals &amp; Events</h1>
+<p>Continue <strong>The Commons</strong> from the completed Lesson 4-2 website. Add the agreed Show/Hide Content interaction while retaining the responsive, accessible and validated website. Preserve earlier content, visual design, navigation, menu data and form behavior except for the explicit changes below.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Connect a deferred local script and inspect loading errors.</li>
+<li>Use getElementById, constants and Boolean state.</li>
+<li>Show and hide content through a named button-event handler.</li>
+<li>Synchronize the button label, expanded state and no-script fallback.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em> and open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>Expand <strong><code>webdev/lessons/lesson-4-3/</code></strong> in <em><strong>Explorer</strong></em>. Its starter matches the completed Lesson 4-2 website plus <strong><code>interaction-4-3.txt</code></strong>.</li>
+<li>Read the new reference. Right-click <strong><code>index.html</code></strong> and choose <em><strong>Open with Live Server</strong></em>. Check all three pages before editing.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/lessons/lesson-4-3/
+    accessibility-4-1.txt
+    content.txt
+    css/styles.css
+    form-content.txt
+    img/campus-lunch.png
+    index.html
+    interaction-4-3.txt
+    layout-3-1.txt
+    layout-3-2.txt
+    menu.html
+    navigation-3-4.txt
+    responsive-3-5.txt
+    table-content.txt
+    validation-4-2.txt
+    visit.html
+    visual-3-3.txt</code></pre></div>
+<p>If the folder is missing, ask your instructor for the current course files. Keep the existing workspace and repository. New files introduced later in this chapter are created at their stated step. Reference text files support the lesson; they do not replace its explanation and checks.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-a-local-deferred-script">1. A Local Deferred Script</h3>
+<h4 id="learn">Learn</h4>
+<p>HTML supplies structure, CSS supplies presentation, and JavaScript can respond to actions in the browser. This lesson adds the course’s agreed Show/Hide Content interaction. It does not introduce a framework, database or form-processing service. Existing links and the native form remain independent.</p>
+<p>An external script uses a path relative to its HTML document. Defer downloads the file without stopping HTML parsing and runs it after parsing completes, so the declared elements are available. A local interaction is different from backend processing or persistent data.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>In <strong><code>index.html</code></strong>, add the script before <code>&lt;/head&gt;</code> and the new Visit tip section before <code>&lt;/main&gt;</code>.</li>
+<li>Create <strong><code>js/site.js</code></strong> and enter the code below. Append the CSS.</li>
+<li>Save and reload Home. Open your browser’s developer tools and select Console to confirm the connection message and inspect errors.</li>
+</ol>
+<p>Insert this fragment immediately before the stated closing tag in <strong><code>index.html</code></strong>. The existing target is <code>&lt;/head&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">    &lt;<span class="syntax-tag">script</span> <span class="syntax-attribute">src</span>=<span class="syntax-value">"js/site.js"</span> defer&gt;&lt;/<span class="syntax-tag">script</span>&gt;</code></pre></div>
+<p>Replace the matching existing fragment in <strong><code>index.html</code></strong>. The existing target is <code>&lt;/main&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">        &lt;<span class="syntax-tag">section</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"practice-note"</span>&gt;
+            &lt;<span class="syntax-tag">h2</span>&gt;Visit tip&lt;/<span class="syntax-tag">h2</span>&gt;
+            &lt;<span class="syntax-tag">p</span>&gt;This demonstration changes only the current page. Reloading restores the visible tip.&lt;/<span class="syntax-tag">p</span>&gt;
+            &lt;<span class="syntax-tag">div</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"visit-note"</span>&gt;
+                &lt;<span class="syntax-tag">p</span>&gt;Check the menu before choosing a meal, and review the visiting hours before coming to The Commons.&lt;/<span class="syntax-tag">p</span>&gt;
+            &lt;/<span class="syntax-tag">div</span>&gt;
+        &lt;/<span class="syntax-tag">section</span>&gt;
+    &lt;/<span class="syntax-tag">main</span>&gt;</code></pre></div>
+<p>Create or replace the complete contents of <strong><code>js/site.js</code></strong>.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-javascript">// Confirm that the local script loads after HTML parsing.
+console.log("The Commons practice script is connected.");</code></pre></div>
+<p>Append this rule block to <strong><code>css/styles.css</code></strong>.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Keep the independent Show/Hide practice across the Home grid. */
+#practice-note { grid-column: 1 / -1; }
+#practice-note button { margin-bottom: 1rem; }</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The Visit tip is visible as ordinary HTML content. The script logs its connection, but no toggle button has been introduced yet.</p>
+<p><img src="figures/104.png" alt="A Local Deferred Script shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<details>
+  <summary>Does defer run the script before its HTML targets exist? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It runs after HTML parsing.</p>
+</details>
+
+<details>
+  <summary>Does a local script create a backend service? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. This code runs in the visitor’s browser.</p>
+</details>
+</section>
+<h3 id="2-element-references-and-boolean-state">2. Element References and Boolean State</h3>
+<h4 id="learn">Learn</h4>
+<p>The DOM is the browser’s representation of the document. GetElementById selects an element by its exact ID. Pass the ID without a leading #, because this method takes an ID value rather than a CSS selector. Keep spelling consistent between HTML and JavaScript.</p>
+<p>Const stores the element references without reassigning those bindings. Let stores the changing Boolean state: true means the tip is visible and false means it is hidden. The hidden property controls whether an element is presented. Keep the content visible in the initial HTML and hide the inactive button until the script reveals it.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Add the hidden native button immediately before the existing visit-note div, using the fragment below.</li>
+<li>Replace <strong><code>js/site.js</code></strong> with this complete version.</li>
+<li>Save and reload. The script reveals the button; its event is connected in the next concept.</li>
+</ol>
+<p>Replace the matching existing fragment in <strong><code>index.html</code></strong>. The existing target is <code>&lt;div id=&quot;visit-note&quot;&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">button</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"button"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"toggle-note"</span> <span class="syntax-attribute">aria-controls</span>=<span class="syntax-value">"visit-note"</span> <span class="syntax-attribute">aria-expanded</span>=<span class="syntax-value">"true"</span> hidden&gt;Toggle visit tip&lt;/<span class="syntax-tag">button</span>&gt;
+            &lt;<span class="syntax-tag">div</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"visit-note"</span>&gt;</code></pre></div>
+<p>Create or replace the complete contents of <strong><code>js/site.js</code></strong>.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-javascript">// Confirm that the local script loads after HTML parsing.
+console.log("The Commons practice script is connected.");
+const toggleButton = document.getElementById("toggle-note");
+const visitNote = document.getElementById("visit-note");
+let isVisible = true;
+toggleButton.hidden = false;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The tip remains visible and the Toggle visit tip button appears. The button is not connected yet at this intermediate stage.</p>
+<p><img src="figures/105.png" alt="Element References and Boolean State shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<details>
+  <summary>Does getElementById need a leading #? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Pass the exact ID without #.</p>
+</details>
+
+<details>
+  <summary>Does const prevent updating an element property? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It prevents reassignment of the binding, not changes to the selected element’s properties.</p>
+</details>
+</section>
+<h3 id="3-functions-and-toggle-events">3. Functions and Toggle Events</h3>
+<h4 id="learn">Learn</h4>
+<p>A named function groups the actions needed for a button event. The logical-not operator changes true to false or false to true. Store that new state, then set the content’s hidden property to its opposite. Visible state and hidden state describe opposite conditions.</p>
+<p>AddEventListener receives the function reference so it can run later on activation. A native button supports pointer and keyboard activation, and type=&quot;button&quot; keeps this practice separate from form submission. Aria-controls identifies the affected content. Update aria-expanded to the text true or false; String converts the Boolean for that attribute.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Replace <strong><code>js/site.js</code></strong> with the complete version below.</li>
+<li>Save and reload. Activate Toggle visit tip twice with the pointer, then use Tab and Enter or Space.</li>
+<li>Confirm that each activation reverses visibility and updates aria-expanded.</li>
+</ol>
+<p>Create or replace the complete contents of <strong><code>js/site.js</code></strong>.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-javascript">// Confirm that the local script loads after HTML parsing.
+console.log("The Commons practice script is connected.");
+const toggleButton = document.getElementById("toggle-note");
+const visitNote = document.getElementById("visit-note");
+let isVisible = true;
+toggleButton.hidden = false;
+
+function toggleNote() {
+    isVisible = !isVisible;
+    visitNote.hidden = !isVisible;
+    toggleButton.setAttribute("aria-expanded", String(isVisible));
+}
+
+toggleButton.addEventListener("click", toggleNote);</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The first activation hides the tip; the next shows it. The neutral Toggle label still describes the action at this stage, while aria-expanded follows the actual state.</p>
+<p><img src="figures/102.png" alt="Functions and Toggle Events shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<details>
+  <summary>Why pass toggleNote rather than toggleNote() to the listener? <span class="answer-toggle">Show answer</span></summary>
+  <p>The event listener needs a function to run later; parentheses would call it immediately.</p>
+</details>
+
+<details>
+  <summary>What does !isVisible do? <span class="answer-toggle">Show answer</span></summary>
+  <p>It produces the opposite Boolean value.</p>
+</details>
+</section>
+<h3 id="4-labels-that-match-the-state">4. Labels That Match the State</h3>
+<h4 id="learn">Learn</h4>
+<p>A conditional renderer keeps the visible content, button text and expanded state together. When the tip is visible, the button should offer Hide visit tip. When it is hidden, it should offer Show visit tip. The Boolean condition and if/else branches choose the appropriate text.</p>
+<p>TextContent updates the label without parsing HTML. The event handler changes the Boolean and calls the renderer, while the renderer owns the display rules. This separation avoids duplicating the same updates. Do not move keyboard focus into content that is being hidden; focus stays on the available button.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Replace <strong><code>js/site.js</code></strong> with the complete version below.</li>
+<li>Save and reload. Inspect the initial label, then activate the button repeatedly.</li>
+<li>Confirm the label, hidden property and aria-expanded remain synchronized while focus stays on the button.</li>
+</ol>
+<p>Create or replace the complete contents of <strong><code>js/site.js</code></strong>.</p>
+<div class="code-block"><pre tabindex="0"><code class="language-javascript">// Confirm that the local script loads after HTML parsing.
+console.log("The Commons practice script is connected.");
+const toggleButton = document.getElementById("toggle-note");
+const visitNote = document.getElementById("visit-note");
+let isVisible = true;
+toggleButton.hidden = false;
+
+function renderNote() {
+    visitNote.hidden = !isVisible;
+    if (isVisible) {
+        toggleButton.textContent = "Hide visit tip";
+    } else {
+        toggleButton.textContent = "Show visit tip";
+    }
+    toggleButton.setAttribute("aria-expanded", String(isVisible));
+}
+
+function toggleNote() {
+    isVisible = !isVisible;
+    renderNote();
+}
+
+toggleButton.addEventListener("click", toggleNote);
+renderNote();</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Visible content has a Hide visit tip button and expanded=true. Hidden content has a Show visit tip button and expanded=false.</p>
+<p><img src="figures/103.png" alt="Labels That Match the State shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<details>
+  <summary>Which label belongs to the hidden state? <span class="answer-toggle">Show answer</span></summary>
+  <p>Show visit tip, because showing is the next available action.</p>
+</details>
+
+<details>
+  <summary>Must every event handler repeat the display rules? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It can call the shared renderer.</p>
+</details>
+</section>
+<h3 id="5-reload-and-progressive-enhancement">5. Reload and Progressive Enhancement</h3>
+<h4 id="learn">Learn</h4>
+<p>A useful page retains its information when enhancement is unavailable. The initial HTML leaves the tip visible and the inactive toggle button hidden. JavaScript reveals the button and manages the interaction. Without scripting, there is no dead control and the tip remains available.</p>
+<p>Noscript explains the fallback when scripting is disabled. It does not diagnose every runtime error. Check the console, file path and actual behavior as well. Reload restores the initial visible state because this exercise does not use storage. The interaction changes only this page; it does not affect the independent native feedback form.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Add the noscript explanation after the tip div, as shown. Keep the final script from Concept 4.</li>
+<li>Test pointer and keyboard toggling, focus retention and reload.</li>
+<li>Temporarily disable JavaScript in browser developer tools and reload. Confirm the visible tip, hidden inactive button and working core website. Restore scripting after testing.</li>
+</ol>
+<p>Replace the matching existing fragment in <strong><code>index.html</code></strong>. The existing target is <code>&lt;/div&gt;</code>.</p>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;/<span class="syntax-tag">div</span>&gt;
+            &lt;<span class="syntax-tag">noscript</span>&gt;&lt;<span class="syntax-tag">p</span>&gt;JavaScript is off. The visit tip remains visible.&lt;/<span class="syntax-tag">p</span>&gt;&lt;/<span class="syntax-tag">noscript</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Reload restores the visible tip. With JavaScript off, the tip stays visible, the inactive button stays hidden and the fallback explanation appears.</p>
+<p><img src="figures/109.png" alt="Reload and Progressive Enhancement shown in the actual course practice or source"></p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<details>
+  <summary>Does reload preserve the previously hidden state automatically? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. The initial visible state is restored because no storage is used.</p>
+</details>
+
+<details>
+  <summary>Does noscript replace testing for JavaScript errors? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Console and functional checks are still necessary.</p>
+</details>
+</section>
+<h2 id="check-your-finished-website">Check Your Finished Website</h2>
+<ol>
+<li>Compare the saved source with this chapter and the new specification. Check filenames, selectors, IDs, nesting and local paths.</li>
+<li>Follow Home, Menu, Visit and the hours links. Confirm the original image, menu records and earlier design remain intact.</li>
+<li>Inspect all pages at 320px, 390px and 1280px. Check the table’s local scrolling region, readable content and the primary navigation states. Recheck the appropriate breakpoint boundary from Lesson 3-5.</li>
+<li>Use the keyboard through the available skip link, ordinary links, table region and form controls. Test radio exclusivity, optional checkboxes and the fictional preview. In Lesson 4-2 and later, include all required constraints and the new numeric field.</li>
+<li>Check edited HTML using the <a href="lesson-2-5.html#check-your-html">HTML checking procedure</a>. A conformance result does not establish every visual, keyboard or assistive-technology behavior.</li>
+</ol>
+<p>Test content visibility, matching button labels/expanded states, focus retention, reload and disabled scripting. Check the browser console for missing files or runtime errors. Restore JavaScript after testing. The Show/Hide state is local and temporary; the native form still does not process or deliver feedback.</p>
+<h2 id="connection-to-lab-10">Connection to Lab 10</h2>
+<p>Complete <span>Lab 10 — Introduction to JavaScript Interactivity</span> using your own completed Lab 9 The Commons website. Copy it into the next lab folder and preserve earlier submissions. Use the lab’s independent specification and submit one published Home URL through your <strong>course site</strong>.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript">MDN: What is JavaScript?</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/DOM_scripting">MDN: DOM scripting</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">MDN: Event listeners</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent">MDN: textContent</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script">MDN: script element</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById">MDN: getElementById</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden">MDN: hidden</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-expanded">MDN: aria-expanded</a></li>
+</ul>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>These captures show the final local files. Browser defaults, fonts, native validation messages and controls can vary. They do not establish public publication or accessibility certification.</p>
+<h3 id="home">Home</h3>
+<p><img src="figures/106.png" alt="Completed Lesson 4-3 Home"></p>
+<h3 id="menu">Menu</h3>
+<p><img src="figures/107.png" alt="Completed Lesson 4-3 Menu"></p>
+<h3 id="visit--feedback">Visit &amp; Feedback</h3>
+<p><img src="figures/108.png" alt="Completed Lesson 4-3 Visit &amp; Feedback"></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-4-2.html" rel="prev">Previous: 4-2 Form Validation</a><a href="index.html">Table of Contents</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 2-5 Forms &amp; User Input — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 2-5 Forms &amp; User Input</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html" aria-current="page"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 2-5</p><h1 id="forms--user-input">Forms &amp; User Input</h1>
+<p>In this lesson, you will add a practice feedback form to <strong>The Commons</strong> Visit page. You will keep the existing pages, menu table, image, links, and stylesheet while introducing labeled controls for different kinds of input.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Connect visible labels to controls using matching <code>for</code> and <code>id</code> attributes.</li>
+<li>Use text inputs, dropdowns, textareas, radio buttons, checkboxes, and a submit button.</li>
+<li>Organize related choices with <code>fieldset</code> and <code>legend</code>.</li>
+<li>Distinguish document IDs from form-data names and values.</li>
+<li>Test keyboard interaction and explain the limits of a static form preview.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em> and open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>In <em><strong>Explorer</strong></em>, expand <strong><code>webdev/lessons/lesson-2-5/</code></strong>.</li>
+<li>Confirm that the supplied files match this structure. They begin with the completed Lesson 2-4 site and an additional form-data reference.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/
+    lessons/
+        lesson-2-5/
+            content.txt
+            table-content.txt
+            form-content.txt
+            index.html
+            menu.html
+            visit.html
+            css/
+                styles.css
+            img/
+                campus-lunch.png</code></pre></div>
+<p>Keep the files in this folder. If they are missing, ask your instructor for the current course files. No separate installer, ZIP download, external form service, or new repository is needed.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-a-form-and-a-labeled-text-input">1. A Form and a Labeled Text Input</h3>
+<h4 id="learn">Learn</h4>
+<p>A web form groups controls that let a visitor enter or choose values. The <code>form</code> element identifies the form. Its <code>action</code> identifies the destination for submission, and its <code>method</code> controls how the browser sends the values. With <code>get</code>, the browser adds the data to the destination URL as a query string. A real feedback service would also need code on a server to receive and process that request.</p>
+<p>Here, the destination is the same static Visit page. This exercise lets you inspect form data without setting up a service. Use fictional details only because query values appear in the address and can remain in browser history. Reloading a static page does not create a saved feedback record.</p>
+<p>An <code>input</code> with <code>type=&quot;text&quot;</code> accepts a single line of text. A visible <code>label</code> describes its purpose. The label&#39;s <code>for</code> must match the control&#39;s unique <code>id</code>. The <code>id</code> connects elements within the document, while <code>name</code> identifies the control&#39;s value in form data. They serve different purposes even when their spelling matches.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Open <strong><code>visit.html</code></strong>. Find the section headed <strong>Feedback</strong>. Add <code>id=&quot;feedback-preview&quot;</code> to that section&#39;s opening tag.</li>
+<li>Replace only the paragraph <strong>Forms are introduced in Lesson 2-5.</strong> with the following notice and form. Keep the section heading and closing tag.</li>
+<li>Save the file and preview Visit with <strong>Live Server</strong>.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">            &lt;<span class="syntax-tag">p</span>&gt;Practice with fictional details only. Previewing reloads this page and places the form data in the address. It does not send feedback to cafeteria staff.&lt;/<span class="syntax-tag">p</span>&gt;
+            &lt;<span class="syntax-tag">form</span> <span class="syntax-attribute">action</span>=<span class="syntax-value">"visit.html#feedback-preview"</span> <span class="syntax-attribute">method</span>=<span class="syntax-value">"get"</span>&gt;
+                &lt;<span class="syntax-tag">p</span>&gt;
+                    &lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"visitor"</span>&gt;Practice name&lt;/<span class="syntax-tag">label</span>&gt;&lt;<span class="syntax-tag">br</span>&gt;
+                    &lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"text"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"visitor"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"visitor"</span>&gt;
+                &lt;/<span class="syntax-tag">p</span>&gt;
+            &lt;/<span class="syntax-tag">form</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The page now displays a practice notice and a labeled text box. Select the <strong>Practice name</strong> label. The text box should receive focus. The <code>br</code> places the control on a new line within its paragraph. An <code>input</code> is a void element and has no closing tag. This stage has no submit button yet.</p>
+<p><img src="figures/043.png" alt="The practice notice and labeled text input in the Feedback section"></p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<details>
+  <summary>What connects the Practice name label to the text box? <span class="answer-toggle">Show answer</span></summary>
+  <p>The label uses for="visitor", and the input uses id="visitor". Selecting the label focuses that matching control.</p>
+</details>
+
+<details>
+  <summary>Does name="visitor" give the input an accessible label? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. The visible label identifies the control to the user. The name attribute identifies its value in submitted form data.</p>
+</details>
+</section>
+<h3 id="2-a-dropdown-and-a-multiline-response">2. A Dropdown and a Multiline Response</h3>
+<h4 id="learn">Learn</h4>
+<p>A <code>select</code> presents a dropdown of <code>option</code> elements. Each option has visible text and a <code>value</code> used in form data. The first option in this example is a prompt with an empty value. The visitor may leave it unchanged because this lesson does not require a selection.</p>
+<p>A <code>textarea</code> accepts multiple lines. Its <code>rows</code> and <code>cols</code> provide an initial size hint rather than a character limit. Initial textarea content belongs between its opening and closing tags. This example starts empty. A placeholder would not replace either control&#39;s visible label.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Inside the form, insert the following two paragraphs immediately before <code>&lt;/form&gt;</code>.</li>
+<li>Keep the original Practice name paragraph above them.</li>
+<li>Save and choose <strong>Lunch</strong>. Enter the sample comment from <strong><code>form-content.txt</code></strong>.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                &lt;<span class="syntax-tag">p</span>&gt;
+                    &lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"meal"</span>&gt;Meal category&lt;/<span class="syntax-tag">label</span>&gt;&lt;<span class="syntax-tag">br</span>&gt;
+                    &lt;<span class="syntax-tag">select</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"meal"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"meal"</span>&gt;
+                        &lt;<span class="syntax-tag">option</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">""</span>&gt;Choose a category&lt;/<span class="syntax-tag">option</span>&gt;
+                        &lt;<span class="syntax-tag">option</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">"breakfast"</span>&gt;Breakfast&lt;/<span class="syntax-tag">option</span>&gt;
+                        &lt;<span class="syntax-tag">option</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">"lunch"</span>&gt;Lunch&lt;/<span class="syntax-tag">option</span>&gt;
+                        &lt;<span class="syntax-tag">option</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">"drink"</span>&gt;Drink&lt;/<span class="syntax-tag">option</span>&gt;
+                    &lt;/<span class="syntax-tag">select</span>&gt;
+                &lt;/<span class="syntax-tag">p</span>&gt;
+                &lt;<span class="syntax-tag">p</span>&gt;
+                    &lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"comments"</span>&gt;Comments&lt;/<span class="syntax-tag">label</span>&gt;&lt;<span class="syntax-tag">br</span>&gt;
+                    &lt;<span class="syntax-tag">textarea</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"comments"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"comments"</span> <span class="syntax-attribute">rows</span>=<span class="syntax-value">"3"</span> <span class="syntax-attribute">cols</span>=<span class="syntax-value">"24"</span>&gt;&lt;/<span class="syntax-tag">textarea</span>&gt;
+                &lt;/<span class="syntax-tag">p</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The dropdown displays readable category names. Selecting Lunch gives the control the value <code>lunch</code>. The Comments box accepts more than one line. Each visible label still targets exactly one control.</p>
+<p><img src="figures/045.png" alt="The meal dropdown and multiline Comments box beneath the text input"></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<details>
+  <summary>Which text appears in the dropdown, and which value represents Lunch in form data? <span class="answer-toggle">Show answer</span></summary>
+  <p>The visitor sees Lunch. The selected option contributes meal=lunch because the select has name="meal" and that option has value="lunch".</p>
+</details>
+
+<details>
+  <summary>Does rows="3" limit a comment to three lines? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It gives the textarea an initial height hint. A visitor can enter additional lines and scroll within the control.</p>
+</details>
+</section>
+<h3 id="3-one-choice-with-radio-buttons">3. One Choice with Radio Buttons</h3>
+<h4 id="learn">Learn</h4>
+<p>Radio buttons represent mutually exclusive choices. Give related radios the same <code>name</code> so the browser treats them as one group. Give every radio its own <code>id</code>, label, and meaningful <code>value</code>. A shared group name does not mean shared IDs.</p>
+<p>A <code>fieldset</code> groups related controls. Its first child, a <code>legend</code>, supplies the group description. That description complements the individual labels. With no <code>checked</code> attribute, this group begins without a selected option. If the visitor chooses neither radio, the group contributes no value when submitted.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Insert the following fieldset immediately before <code>&lt;/form&gt;</code>, after the Comments paragraph.</li>
+<li>Save and select <strong>First visit</strong>, then select <strong>Returning visitor</strong>.</li>
+<li>Select either option&#39;s label to check that the label activates its radio.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                &lt;<span class="syntax-tag">fieldset</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"frequency-group"</span>&gt;
+                    &lt;<span class="syntax-tag">legend</span>&gt;Visit frequency&lt;/<span class="syntax-tag">legend</span>&gt;
+                    &lt;<span class="syntax-tag">p</span>&gt;
+                        &lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"radio"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"first-visit"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"frequency"</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">"first"</span>&gt;
+                        &lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"first-visit"</span>&gt;First visit&lt;/<span class="syntax-tag">label</span>&gt;
+                    &lt;/<span class="syntax-tag">p</span>&gt;
+                    &lt;<span class="syntax-tag">p</span>&gt;
+                        &lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"radio"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"returning-visit"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"frequency"</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">"returning"</span>&gt;
+                        &lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"returning-visit"</span>&gt;Returning visitor&lt;/<span class="syntax-tag">label</span>&gt;
+                    &lt;/<span class="syntax-tag">p</span>&gt;
+                &lt;/<span class="syntax-tag">fieldset</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Only one visit-frequency option remains selected. The shared name <code>frequency</code> creates the one-choice behavior. The fieldset groups the options, and the legend explains what the visitor is choosing.</p>
+<p><img src="figures/044.png" alt="Visit frequency fieldset containing the two labeled radio options"></p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<details>
+  <summary>What would happen if the radios had different names? <span class="answer-toggle">Show answer</span></summary>
+  <p>They would belong to different groups, so selecting one would not clear the other. That would defeat this question’s one-choice requirement.</p>
+</details>
+
+<details>
+  <summary>Why do the group and its choices need separate text labels? <span class="answer-toggle">Show answer</span></summary>
+  <p>The legend identifies the question, Visit frequency. Each label identifies an answer, such as First visit. Both levels help a visitor understand the controls.</p>
+</details>
+</section>
+<h3 id="4-several-choices-with-checkboxes">4. Several Choices with Checkboxes</h3>
+<h4 id="learn">Learn</h4>
+<p>Checkboxes let visitors choose independent options. Selecting one does not clear another. This example uses one fieldset for menu interests and a separate labeled checkbox for each interest.</p>
+<p>Both checkboxes use <code>name=&quot;interest&quot;</code> because they answer the same question. When both are checked, the form data contains two entries with that name and different values. An unchecked checkbox contributes no entry. Explicit values such as <code>vegetarian</code> describe the chosen option more clearly than the default value <code>on</code>.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Insert this fieldset immediately before <code>&lt;/form&gt;</code>, after the Visit frequency fieldset.</li>
+<li>Save and select both interests.</li>
+<li>Clear just one interest and confirm that the other stays selected.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                &lt;<span class="syntax-tag">fieldset</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"interest-group"</span>&gt;
+                    &lt;<span class="syntax-tag">legend</span>&gt;Menu interests&lt;/<span class="syntax-tag">legend</span>&gt;
+                    &lt;<span class="syntax-tag">p</span>&gt;
+                        &lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"checkbox"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"vegetarian"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"interest"</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">"vegetarian"</span>&gt;
+                        &lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"vegetarian"</span>&gt;Vegetarian choices&lt;/<span class="syntax-tag">label</span>&gt;
+                    &lt;/<span class="syntax-tag">p</span>&gt;
+                    &lt;<span class="syntax-tag">p</span>&gt;
+                        &lt;<span class="syntax-tag">input</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"checkbox"</span> <span class="syntax-attribute">id</span>=<span class="syntax-value">"hot-drinks"</span> <span class="syntax-attribute">name</span>=<span class="syntax-value">"interest"</span> <span class="syntax-attribute">value</span>=<span class="syntax-value">"hot-drinks"</span>&gt;
+                        &lt;<span class="syntax-tag">label</span> <span class="syntax-attribute">for</span>=<span class="syntax-value">"hot-drinks"</span>&gt;Hot drinks&lt;/<span class="syntax-tag">label</span>&gt;
+                    &lt;/<span class="syntax-tag">p</span>&gt;
+                &lt;/<span class="syntax-tag">fieldset</span>&gt;</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The visitor can choose neither interest, either one, or both. This differs from the radio group. The labels provide larger activation targets than the small native checkboxes alone.</p>
+<p><img src="figures/039.png" alt="Menu interests fieldset showing two independently selectable checkboxes"></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<details>
+  <summary>Can related checkboxes share a name without becoming mutually exclusive? <span class="answer-toggle">Show answer</span></summary>
+  <p>Yes. Checkbox controls remain independent. Here, each checked interest contributes a separate interest entry with its own value.</p>
+</details>
+
+<details>
+  <summary>What does an unchecked checkbox contribute to the form data? <span class="answer-toggle">Show answer</span></summary>
+  <p>It contributes no entry. The absence of its value is different from submitting a literal false value.</p>
+</details>
+</section>
+<h3 id="5-a-submit-button-and-a-local-preview">5. A Submit Button and a Local Preview</h3>
+<h4 id="learn">Learn</h4>
+<p>A <code>button</code> with <code>type=&quot;submit&quot;</code> submits its associated form. Its text supplies the button&#39;s visible name. Always state the type so the intended behavior is clear. A reset button is unnecessary here because it could clear work accidentally.</p>
+<p>For this practice form, submission navigates back to <code>visit.html#feedback-preview</code>. The query string appears before the fragment. It contains named text, selected options, the selected radio, and checked checkboxes. The static page does not read that query into a summary or repopulate the fields. HTML form controls provide the interface and a browser submission mechanism; a working response service requires additional processing.</p>
+<p>The CSS keyword <code>inherit</code> takes the value from the parent. In <code>font: inherit</code>, it makes native control text follow the surrounding font settings. Keep a visible outline when a control has keyboard focus. These small rules extend the earlier CSS skills without adding a new page layout.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Insert this paragraph immediately before <code>&lt;/form&gt;</code>.</li>
+<li>Append the CSS below to <strong><code>css/styles.css</code></strong>. Preserve the earlier page and table rules.</li>
+<li>Save both files. Use <kbd>Tab</kbd> to reach each control. Use arrow keys within the radio group and dropdown, and <kbd>Space</kbd> to toggle a focused checkbox.</li>
+<li>Enter all fictional sample values from <strong><code>form-content.txt</code></strong>. Select <kbd>Preview form data</kbd> and inspect the address. Do not enter real personal information.</li>
+</ol>
+<div class="code-block"><button type="button" class="copy-code" aria-label="Copy code">Copy</button><pre tabindex="0"><code class="language-html">                &lt;<span class="syntax-tag">p</span>&gt;&lt;<span class="syntax-tag">button</span> <span class="syntax-attribute">type</span>=<span class="syntax-value">"submit"</span>&gt;Preview form data&lt;/<span class="syntax-tag">button</span>&gt;&lt;/<span class="syntax-tag">p</span>&gt;</code></pre></div>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Keep form text consistent with the website. */
+input, select, textarea, button {
+    font: inherit;
+}
+
+/* Preserve a visible focus indicator for form controls. */
+input:focus-visible, select:focus-visible,
+textarea:focus-visible, button:focus-visible {
+    outline: 2px solid #0b4f54;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The button submits to the same Visit page. With the sample values, the address contains <code>visitor=Sample+Student</code>, <code>meal=lunch</code>, and <code>frequency=returning</code>, together with the comment and two interest entries. Spaces may appear as <code>+</code>, and punctuation may be percent-encoded. The fragment still targets Feedback. This page has no code to restore submitted values from the query. The reference browser displays the initial controls after navigation; a browser may separately offer autofill. This is the expected practice result, not confirmation that staff received feedback.</p>
+<p><img src="figures/038.png" alt="The Preview form data button displaying its visible keyboard-focus outline"></p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<details>
+  <summary>Why does the page reload without displaying a saved feedback response? <span class="answer-toggle">Show answer</span></summary>
+  <p>The action points to a static HTML page. It has no receiving application, storage, or code that reads the query into a response.</p>
+</details>
+
+<details>
+  <summary>Where does GET put the named values, and why should this exercise use fictional data? <span class="answer-toggle">Show answer</span></summary>
+  <p>GET places the values in the URL query string. Addresses can be visible, shared, or retained in history, so this classroom preview uses fictional data only.</p>
+</details>
+</section>
+<h2 id="check-your-finished-website">Check Your Finished Website</h2>
+<ol>
+<li>Compare each control&#39;s label, ID, name, and option values with the lesson source. Confirm that every ID is unique.</li>
+<li>Select labels to activate their controls. Check that radio buttons allow one choice and checkboxes allow several.</li>
+<li>Follow the page links and the hours fragment. Confirm that Home&#39;s image and Menu&#39;s eight-row table are preserved.</li>
+<li>Test the complete form with the sample data. Inspect the query values, including both interest entries, and confirm that the action returns to the Feedback section.</li>
+<li>Use <kbd>Tab</kbd>, arrow keys, <kbd>Space</kbd>, and <kbd>Enter</kbd> as appropriate. Keep visible focus and the browser&#39;s native control behavior.</li>
+<li>Check the edited HTML with the <strong>W3C Nu HTML Checker</strong>, using the file-upload procedure below. Correct any markup errors. Validation of the markup does not establish that a feedback-processing service exists.</li>
+</ol>
+<p>If a label does nothing, compare its <code>for</code> with the intended control&#39;s <code>id</code>. If both radios stay selected, compare their names. If a checked interest is missing from the address, inspect its name and value. If Preview opens a missing page, compare the action with the supplied filename. This exercise deliberately does not save or display a submitted response.</p>
+<h3 id="check-your-html">Check Your HTML</h3>
+<ol>
+<li>Open the <a href="https://validator.w3.org/nu/"><strong>W3C Nu HTML Checker</strong></a>.</li>
+<li>Under <em><strong>Check by</strong></em>, select <em><strong>file upload</strong></em>.</li>
+<li>Select the saved <strong><code>visit.html</code></strong> file, then select <kbd>Check</kbd>.</li>
+<li>Correct reported markup errors in <strong>VS Code</strong>, save, and check again. If the service is unavailable, retain its error message and ask your instructor for the available review method.</li>
+</ol>
+<h2 id="connection-to-lab-5">Connection to Lab 5</h2>
+<p>Complete <span>Lab 5 — Web Forms</span> after this lesson. Continue The Commons from your completed Lab 4 website. Build the lab&#39;s different feedback questions independently, using its content sheet and rubric. Submit the published website URL through your <strong>course site</strong>.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://html.spec.whatwg.org/multipage/forms.html#introduction-4">WHATWG: Introduction to forms</a> explains the interface and the additional processing needed for a working service.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label">MDN: The label element</a> explains label associations.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/radio">MDN: Radio buttons</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/checkbox">checkboxes</a> explain choice behavior and submitted values.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form">MDN: The form element</a> describes action and method.</li>
+</ul>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>The controls are initially empty or unselected. These images show the completed source before entering practice values. Browser control shapes and fonts can vary slightly.</p>
+<h3 id="home">Home</h3>
+<p><img src="figures/040.png" alt="The preserved The Commons Home page"></p>
+<h3 id="menu">Menu</h3>
+<p><img src="figures/041.png" alt="The preserved eight-record menu table from Lesson 2-4"></p>
+<h3 id="visit--feedback">Visit &amp; Feedback</h3>
+<p><img src="figures/042.png" alt="The completed Visit page with the full labeled practice form"></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-2-4.html" rel="prev">Previous: 2-4 Tables &amp; Data Display</a><a href="index.html">Table of Contents</a><a href="lesson-3-1.html" rel="next">Next: 3-1 Page Layout &amp; Box Model</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

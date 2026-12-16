@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 3-3 Typography &amp; Visual Design — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 3-3 Typography &amp; Visual Design</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html" aria-current="page"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 3-3</p><h1 id="typography--visual-design">Typography &amp; Visual Design</h1>
+<p>Continue <strong>The Commons</strong> from the completed Lesson 3-2 website. Preserve its content, Home grid, menu table, image, form and local preview while applying this lesson’s changes.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Apply local font stacks and relative type sizes.</li>
+<li>Distinguish semantic headings from visual hierarchy.</li>
+<li>Control line spacing, reading width, and paragraph rhythm.</li>
+<li>Apply a consistent palette and inspect text contrast.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em> and open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>Expand <strong><code>webdev/lessons/lesson-3-3/</code></strong> in <em><strong>Explorer</strong></em>. The supplied starter matches the completed Lesson 3-2 website plus <strong><code>visual-3-3.txt</code></strong>.</li>
+<li>Read the new reference. Right-click <strong><code>index.html</code></strong> and select <em><strong>Open with Live Server</strong></em>. Check all three pages before editing.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/lessons/lesson-3-3/
+    content.txt
+    css/styles.css
+    form-content.txt
+    img/campus-lunch.png
+    index.html
+    layout-3-1.txt
+    layout-3-2.txt
+    menu.html
+    table-content.txt
+    visit.html
+    visual-3-3.txt</code></pre></div>
+<p>If this folder is missing, ask your instructor for the current course files. Keep the existing workspace and repository. The reference supports this chapter; it does not replace the explanations and checks.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-font-stacks-and-relative-size">1. Font Stacks and Relative Size</h3>
+<h4 id="learn">Learn</h4>
+<p>Typography concerns how text is presented for reading. A font family provides the letter shapes; size, weight, and spacing help distinguish information. A font stack lists alternatives in preference order. The browser uses an available face and falls back when needed. A generic family, such as sans-serif, ends the stack. Local fonts need no external download.</p>
+<p>The rem unit refers to the root element’s font size. With the usual 16-pixel browser default, 1.125rem is 18 pixels. A user can choose another default. Keep the root size at 100% rather than assuming every reader uses the same pixel size. Body text can inherit these values, and the earlier form rule makes native controls inherit the same font.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Open <strong><code>css/styles.css</code></strong>. Append the following rule group after the completed Lesson 3-2 rules.</li>
+<li>Save and compare paragraph text with the form controls on Visit.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Use local font choices and a root-relative body size. */
+html { font-size: 100%; }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.125rem;
+}
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Paragraphs retain a familiar sans-serif face while headings use a serif stack. The form still inherits the body font. The existing pages, grid and text remain unchanged.</p>
+<p><img src="figures/066.png" alt="Font Stacks and Relative Size in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<details>
+  <summary>What does the browser do if Georgia is unavailable? <span class="answer-toggle">Show answer</span></summary>
+  <p>It tries Times New Roman, then an available generic serif face.</p>
+</details>
+
+<details>
+  <summary>Is 1rem always 16 pixels? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It follows the root font size, which can reflect a different browser default.</p>
+</details>
+</section>
+<h3 id="2-semantic-and-visual-hierarchy">2. Semantic and Visual Hierarchy</h3>
+<h4 id="learn">Learn</h4>
+<p>Heading elements describe the document’s structure. The cafeteria name remains h1, and the existing section headings remain h2. Do not change a heading level only to obtain a smaller or larger appearance. CSS can change appearance while HTML keeps the correct meaning.</p>
+<p>A small, consistent type scale makes headings easier to distinguish from body text. Font weight and line height also affect hierarchy. The following values are a practice design rather than universal requirements for every website.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the type scale below. Do not replace any heading elements or edit their text.</li>
+<li>Save and compare the website name, section headings and body text.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Give each existing heading level a consistent visual role. */
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.2;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The existing h1 is larger than the section headings. A heading’s serif face, size and weight distinguish it without changing the source hierarchy.</p>
+<p><img src="figures/069.png" alt="Semantic and Visual Hierarchy in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<details>
+  <summary>Should you change an h2 to h3 just to make it smaller? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Keep the meaningful heading level and change its CSS presentation.</p>
+</details>
+
+<details>
+  <summary>Does a large paragraph become a semantic heading? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. CSS size does not change a paragraph into a heading.</p>
+</details>
+</section>
+<h3 id="3-line-height-and-reading-width">3. Line Height and Reading Width</h3>
+<h4 id="learn">Learn</h4>
+<p>Line height controls the vertical distance allocated to each line of text. A unitless value is a multiplier of the element’s font size. A body size of 18 pixels with line-height: 1.6 produces a 28.8-pixel line height. Inherited unitless values can scale with a child’s own font size.</p>
+<p>Very long lines can make it harder to find the next line. A maximum width in ch provides a text-oriented limit based on the font’s zero character. It is an approximate measure, not an exact count of letters. The element may be narrower when its container has less room. This rule limits paragraphs without narrowing the entire Home grid or menu table.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the body line-height and paragraph maximum-width rules.</li>
+<li>Open Visit and compare its longer location and form instructions with the earlier stage.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Space lines and constrain long prose without changing the grid. */
+body { line-height: 1.6; }
+main p { max-width: 60ch; }</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Long prose stops at a text-oriented maximum width, while the table and grid keep their existing dimensions. Short paragraphs may show no visible width change.</p>
+<p><img src="figures/067.png" alt="Line Height and Reading Width in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<details>
+  <summary>What does the unitless value 1.6 multiply? <span class="answer-toggle">Show answer</span></summary>
+  <p>It multiplies the element’s font size to determine line height.</p>
+</details>
+
+<details>
+  <summary>Does 60ch guarantee exactly sixty letters on every line? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Character widths vary. The unit provides an approximate width based on the zero glyph.</p>
+</details>
+</section>
+<h3 id="4-a-consistent-color-palette">4. A Consistent Color Palette</h3>
+<h4 id="learn">Learn</h4>
+<p>A palette assigns consistent colors to roles such as text, surfaces, headings and links. The previous colors remain in the file, but these later rules deliberately override matching properties. Repeating a color for the same role helps the pages feel related. Some earlier section selectors set their own text or background colors. Update section text and the hours surface explicitly; changing body alone does not override a color declared directly on a section.</p>
+<p>Contrast compares a foreground color with the background behind it. WCAG’s usual minimum for normal text is 4.5:1; large text has a different threshold. In this practice, check every supplied text pair against at least 4.5:1 to keep the exercise simple. A passing color pair does not certify an entire website. Links also retain underlines so that color is not their only cue.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the palette below, preserving the earlier layout and form rules.</li>
+<li>Save and inspect text on the page background, white sections, highlighted sections and table heading.</li>
+<li>Open the <a href="https://webaim.org/resources/contrastchecker/">WebAIM Contrast Checker</a>, or use the contrast information in your browser’s inspection tools. Enter each foreground/background pair from the supplied reference and compare it with 4.5:1.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Assign consistent colors to text, surfaces, headings and links. */
+body { background-color: #f5f7f2; color: #24352f; }
+h1, h2, h3 { color: #214e3b; }
+main section { background-color: #ffffff; color: #24352f; }
+.highlight { background-color: #edf4df; color: #24352f; }
+#hours { background-color: #ffffff; }
+a, nav a { color: #1f5e46; }
+a:hover, a:focus-visible { color: #214e3b; }
+thead { background-color: #214e3b; color: #ffffff; }</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>All three pages use the same green palette. The highlighted section still has its own light surface, and table headings retain light text on a dark background. Each text pair in the supplied reference exceeds the exercise threshold.</p>
+<p><img src="figures/062.png" alt="A Consistent Color Palette in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<details>
+  <summary>Which two colors determine a text contrast ratio? <span class="answer-toggle">Show answer</span></summary>
+  <p>The text foreground and the actual background behind that text.</p>
+</details>
+
+<details>
+  <summary>Does one passing pair establish complete accessibility? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It checks only that color relationship. Other content, states and interactions still need review.</p>
+</details>
+</section>
+<h3 id="5-consistent-text-rhythm">5. Consistent Text Rhythm</h3>
+<h4 id="learn">Learn</h4>
+<p>Spacing groups related information and separates new topics. A consistent paragraph margin prevents each page from developing unrelated gaps. Heading spacing can distinguish the beginning of a section without adding empty paragraphs or repeated line breaks.</p>
+<p>Use CSS spacing around meaningful elements instead of inserting blank content. Preserve the padding and Grid gap taught in earlier lessons. These new rules adjust text inside those regions. Do not remove table captions, labels or explanatory text to make a screenshot look shorter.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the text-spacing rules below.</li>
+<li>Save, then inspect Home, Menu and Visit. Confirm that all earlier content is still present.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Separate text blocks consistently inside the existing page regions. */
+h1, h2, h3 { margin: 0 0 0.75rem; }
+p { margin: 0 0 1rem; }
+main ul, main ol { margin-top: 0; margin-bottom: 1rem; }
+footer { font-size: 1rem; }</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Headings and paragraphs now share consistent spacing. Home keeps its spanning introduction, and Menu and Visit keep their content order. The form still uses a static local preview.</p>
+<p><img src="figures/068.png" alt="Consistent Text Rhythm in the actual The Commons practice website"></p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<details>
+  <summary>Should you add empty paragraphs to create vertical space? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Apply CSS margins to the meaningful elements.</p>
+</details>
+
+<details>
+  <summary>Do paragraph margins replace the Home grid gap? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. They space text within sections. Grid gap separates the grid items themselves.</p>
+</details>
+</section>
+<h2 id="check-your-finished-website">Check Your Finished Website</h2>
+<ol>
+<li>Compare the saved source with the chapter. Confirm that earlier pages, text, IDs, table records, form values and layout rules remain intact.</li>
+<li>Open Home, Menu and Visit at a desktop width. Compare the finished references below, allowing for local font and native-control differences.</li>
+<li>Follow the page links and hours links. Test keyboard focus, radio choices, independent checkboxes and the static form preview using fictional details.</li>
+<li>Check edited HTML with the <a href="lesson-2-5.html#check-your-html">HTML checking procedure</a>. Correct errors. A conformance check does not establish visual quality, contrast or keyboard behavior.</li>
+<li>Temporarily enlarge browser text or zoom and inspect readability. Correct accidental missing text or hidden controls. Complete breakpoint-based narrow-screen layout remains in Lesson 3-5.</li>
+</ol>
+<h2 id="connection-to-lab-7">Connection to Lab 7</h2>
+<p>Complete Lesson 3-4 before starting the assessment. Complete <span>Lab 7 — Visual &amp; Navigation Design</span> using your own completed Lab 6 website. Copy it into the next lab folder and preserve earlier submissions. Use the lab’s separate visual specification and submit one published Home URL through your <strong>course site</strong>.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals">MDN: Fundamental text and font styling</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-height">MDN: line-height</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/length">MDN: Length units</a></li>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C: Understanding text contrast</a></li>
+</ul>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>These captures show the final saved sources. Font availability, native controls and line wrapping may vary by browser.</p>
+<h3 id="home">Home</h3>
+<p><img src="figures/063.png" alt="Completed Lesson 3-3 Home"></p>
+<h3 id="menu">Menu</h3>
+<p><img src="figures/064.png" alt="Completed Lesson 3-3 Menu"></p>
+<h3 id="visit--feedback">Visit &amp; Feedback</h3>
+<p><img src="figures/065.png" alt="Completed Lesson 3-3 Visit &amp; Feedback"></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-3-2.html" rel="prev">Previous: 3-2 CSS Layout Techniques</a><a href="index.html">Table of Contents</a><a href="lesson-3-4.html" rel="next">Next: 3-4 Navigation Design</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>

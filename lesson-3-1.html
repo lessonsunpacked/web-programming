@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lesson 3-1 Page Layout &amp; Box Model — Web Development Fundamentals textbook.">
+<meta name="theme-color" content="#ffffff">
+<title>Lesson 3-1 Page Layout &amp; Box Model</title>
+<link rel="stylesheet" href="assets/css/chapter.css">
+<script src="assets/js/chapter.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#lesson">Skip to content</a>
+<header class="course-header"><div><span class="course-title">Web Development Fundamentals</span></div></header>
+<div class="book-layout"><aside class="book-sidebar"><details class="contents-panel" open><summary>Contents</summary><nav aria-label="Textbook contents"><a class="contents-link" href="index.html">Table of Contents</a><section class="sidebar-unit"><h2 id="about-this-book">About this book</h2><ul><li><a href="copyright-and-licensing.html">Copyright and Licensing</a></li><li><a href="preface.html">Preface</a></li><li><a href="how-to-use.html">How to Use This Book</a></li></ul></section><section class="sidebar-unit"><h2 id="unit-1--getting-started">Unit 1 — Getting Started</h2><ul><li><a href="lesson-1-1.html"><span class="sidebar-number">1-1</span><span>Development Environment</span></a></li><li><a href="lesson-1-2.html"><span class="sidebar-number">1-2</span><span>Git &amp; GitHub Workflow</span></a></li><li><a href="lesson-1-3.html"><span class="sidebar-number">1-3</span><span>Web Foundations &amp; Publishing</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-2--web-foundations">Unit 2 — Web Foundations</h2><ul><li><a href="lesson-2-1.html"><span class="sidebar-number">2-1</span><span>HTML Fundamentals</span></a></li><li><a href="lesson-2-2.html"><span class="sidebar-number">2-2</span><span>Text, Links &amp; Images</span></a></li><li><a href="lesson-2-3.html"><span class="sidebar-number">2-3</span><span>CSS Fundamentals</span></a></li><li><a href="lesson-2-4.html"><span class="sidebar-number">2-4</span><span>Tables &amp; Data Display</span></a></li><li><a href="lesson-2-5.html"><span class="sidebar-number">2-5</span><span>Forms &amp; User Input</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-3--web-design">Unit 3 — Web Design</h2><ul><li><a href="lesson-3-1.html" aria-current="page"><span class="sidebar-number">3-1</span><span>Page Layout &amp; Box Model</span></a></li><li><a href="lesson-3-2.html"><span class="sidebar-number">3-2</span><span>CSS Layout Techniques</span></a></li><li><a href="lesson-3-3.html"><span class="sidebar-number">3-3</span><span>Typography &amp; Visual Design</span></a></li><li><a href="lesson-3-4.html"><span class="sidebar-number">3-4</span><span>Navigation Design</span></a></li><li><a href="lesson-3-5.html"><span class="sidebar-number">3-5</span><span>Responsive Web Design</span></a></li></ul></section><section class="sidebar-unit"><h2 id="unit-4--web-interactivity">Unit 4 — Web Interactivity</h2><ul><li><a href="lesson-4-1.html"><span class="sidebar-number">4-1</span><span>Web Usability &amp; Accessibility</span></a></li><li><a href="lesson-4-2.html"><span class="sidebar-number">4-2</span><span>Form Validation</span></a></li><li><a href="lesson-4-3.html"><span class="sidebar-number">4-3</span><span>JavaScript Fundamentals &amp; Events</span></a></li></ul></section></nav></details></aside><div class="reading-pane"><main id="lesson" class="lesson-content"><p class="lesson-number">LESSON 3-1</p><h1 id="page-layout--box-model">Page Layout &amp; Box Model</h1>
+<p>Continue <strong>The Commons</strong> from Lesson 2-5. You will measure and space the existing page regions. Preserve the website’s pages, image, lists, menu table, labeled form controls, and local form preview.</p>
+<h2 id="what-you-will-learn">What you will learn</h2>
+<p>By the end of this lesson, you will be able to:</p>
+<ul>
+<li>Distinguish content, padding, border, and margin.</li>
+<li>Calculate content-box and border-box widths.</li>
+<li>Center shared page regions and separate normal-flow sections.</li>
+<li>Constrain images without distorting their proportions.</li>
+</ul>
+<h2 id="files-for-this-lesson">Files for this lesson</h2>
+<ol>
+<li>In <strong>VS Code</strong>, select <em><strong>File &gt; Open Workspace from File…</strong></em> and open <strong><code>myworkspace.code-workspace</code></strong>.</li>
+<li>Expand <strong><code>webdev/lessons/lesson-3-1/</code></strong> in <em><strong>Explorer</strong></em>. Its starter contains the completed Lesson 2-5 website and a new layout reference.</li>
+<li>Read <strong><code>layout-3-1.txt</code></strong>, then preview <strong><code>index.html</code></strong> with <em><strong>Open with Live Server</strong></em>. Keep the existing files in this folder.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-text">webdev/lessons/lesson-3-1/
+    index.html
+    menu.html
+    visit.html
+    content.txt
+    table-content.txt
+    form-content.txt
+    layout-3-1.txt
+    css/
+        styles.css
+    img/
+        campus-lunch.png</code></pre></div>
+<p>If the folder is missing, ask your instructor for the current course files. No new repository, installer, or external service is needed. The supplied layout reference supplements the chapter and does not replace the earlier content sheets.</p>
+<h2 id="learning-in-action">Learning in Action</h2>
+<h3 id="1-measuring-a-content-box">1. Measuring a Content Box</h3>
+<h4 id="learn">Learn</h4>
+<p>The elements in this lesson generate boxes that CSS can size and space. A section normally creates a block box and begins on a new line. A link inside a paragraph normally participates in an inline line of text. HTML describes meaning, while CSS controls the boxes and their presentation. Changing display does not change an element’s HTML meaning.</p>
+<p>A CSS box has a content area, padding inside its border, the border itself, and margin outside the border. Padding separates content from a border. Margin separates this box from its neighbors. With the initial content-box sizing model, width specifies the content width. Padding and border add to the visible outside width. Margin is additional space outside that visible border.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Open <strong><code>index.html</code></strong>. Give the first section, headed <strong>Your everyday spot</strong>, the class <code>intro-card</code>. Keep all its content.</li>
+<li>Append this rule to <strong><code>css/styles.css</code></strong> and save. Preview Home at a desktop width.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Measure a content box before changing its sizing model. */
+.intro-card {
+    width: 320px;
+    padding: 16px;
+    border: 2px solid #9baab8;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The content width is 320 pixels, but the outside border width is 356 pixels: 320 + 16 + 16 + 2 + 2. The supplied 600-pixel image may extend beyond the small demonstration box. That overflow illustrates the current constraint and will be corrected later in this lesson.</p>
+<p><img src="figures/048.png" alt="Measuring a Content Box shown in the actual The Commons practice page"></p>
+<section class="check-block" aria-labelledby="check-1"><h4 id="check-1">Check</h4>
+<details>
+  <summary>Does the stated width include padding in this example? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Under content-box sizing, the content is 320 pixels wide. Padding and borders increase the outside width to 356 pixels.</p>
+</details>
+
+<details>
+  <summary>Is a margin part of the space inside the border? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. Margin lies outside the border. Padding is the space between the content and border.</p>
+</details>
+</section>
+<h3 id="2-including-padding-and-borders">2. Including Padding and Borders</h3>
+<h4 id="learn">Learn</h4>
+<p>The box-sizing property changes how an explicit width or height is interpreted. With border-box, the stated width includes the padding and border. The content area becomes the space left inside them. Margin remains outside this measurement.</p>
+<p>For the same 320-pixel box, two 16-pixel padding areas and two 2-pixel borders leave 284 pixels for content. This model makes it easier to assign a total width without accidentally adding extra width through padding. It does not automatically fit an oversized image.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Replace the rule and its comment from Concept 1 with this version.</li>
+<li>Save and compare the outside border width with the earlier result.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Include padding and border in the stated width. */
+.intro-card {
+    box-sizing: border-box;
+    width: 320px;
+    padding: 16px;
+    border: 2px solid #9baab8;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The outside border is now 320 pixels wide. Its content area is 284 pixels wide. The same HTML, padding, and border are present; the sizing model changes which area the width controls.</p>
+<p><img src="figures/046.png" alt="Including Padding and Borders shown in the actual The Commons practice page"></p>
+<section class="check-block" aria-labelledby="check-2"><h4 id="check-2">Check</h4>
+<details>
+  <summary>What is the new content width? <span class="answer-toggle">Show answer</span></summary>
+  <p>The content width is 320 − 32 − 4 = 284 pixels.</p>
+</details>
+
+<details>
+  <summary>Does border-box include margin in the declared width? <span class="answer-toggle">Show answer</span></summary>
+  <p>No. It includes content, padding, and border. Margin is still outside the declared width.</p>
+</details>
+</section>
+<h3 id="3-a-shared-page-container">3. A Shared Page Container</h3>
+<h4 id="learn">Learn</h4>
+<p>A percentage width is relative to the containing block’s width. A maximum width sets an upper limit. Together, these properties can give a page some surrounding space while keeping long lines from filling a very wide window.</p>
+<p>The margin shorthand below uses two values: zero for the top and bottom, and auto for the left and right. When a block has a constrained width, the automatic side margins share the available space and center it. The universal selector, *, matches every element. Here it applies border-box sizing consistently to the existing page boxes.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append the following rules after the intro-card rule.</li>
+<li>Save and open all three pages. Keep the existing colors, table rules, and form-control rules.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Use consistent sizing and centered page regions. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+header, main, footer {
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>Header, main, and footer share a centered boundary. At a 1280-pixel viewport, 90% would be 1152 pixels, so the 960-pixel maximum limits each region instead. Its padding is already inside that total width. The deliberately small intro-card is still narrow at this stage.</p>
+<p><img src="figures/047.png" alt="A Shared Page Container shown in the actual The Commons practice page"></p>
+<section class="check-block" aria-labelledby="check-3"><h4 id="check-3">Check</h4>
+<details>
+  <summary>Which limit controls a region at a 1280-pixel viewport? <span class="answer-toggle">Show answer</span></summary>
+  <p>The 960-pixel maximum controls it because 90% of 1280 is larger than 960.</p>
+</details>
+
+<details>
+  <summary>Why does adding 16-pixel padding not increase the region beyond its specified width? <span class="answer-toggle">Show answer</span></summary>
+  <p>The universal border-box rule includes the padding within that width.</p>
+</details>
+</section>
+<h3 id="4-spacing-sections-in-normal-flow">4. Spacing Sections in Normal Flow</h3>
+<h4 id="learn">Learn</h4>
+<p>Normal flow places block boxes in document order. Sections stack vertically without requiring a layout system. A bottom margin provides space after each section, while padding adds space inside its border. Use these properties for their different purposes.</p>
+<p>A block’s automatic width fills the available space according to its normal sizing rules. Returning the intro-card to auto removes the temporary 320-pixel constraint. Adjacent vertical margins can sometimes collapse in normal flow; the explicit borders and parent padding in this example make the observed boundaries easier to inspect.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>In the intro-card rule, change <code>width: 320px</code> to <code>width: auto</code>. Keep its other declarations.</li>
+<li>Append this section-spacing rule and save.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Separate sections and give their content an inner edge. */
+main section {
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #9baab8;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The first section now uses the available main-content width. Its own class keeps the two-pixel border because that class selector is more specific than the section selector. Other sections have a one-pixel border. Space inside a border is padding; space below it is margin.</p>
+<p><img src="figures/053.png" alt="Spacing Sections in Normal Flow shown in the actual The Commons practice page"></p>
+<section class="check-block" aria-labelledby="check-4"><h4 id="check-4">Check</h4>
+<details>
+  <summary>Which property creates the space between a section’s content and its border? <span class="answer-toggle">Show answer</span></summary>
+  <p>Padding creates that inside space. The bottom margin creates space outside the border.</p>
+</details>
+
+<details>
+  <summary>Why does the intro-card keep its two-pixel border? <span class="answer-toggle">Show answer</span></summary>
+  <p>The class selector is more specific than the main section selector for that property. This reuses the specificity principle from Lesson 2-3.</p>
+</details>
+</section>
+<h3 id="5-fitting-images-to-their-containers">5. Fitting Images to Their Containers</h3>
+<h4 id="learn">Learn</h4>
+<p>An image can retain an intrinsic size or an explicit HTML width that is larger than its containing box. A maximum CSS width limits it to the available content width. An automatic height preserves its aspect ratio when the rendered width changes.</p>
+<p>Images normally participate in inline formatting. Setting display to block gives this image its own block box and removes the baseline space associated with inline images. These basic size constraints help content fit, but they do not create a complete responsive design. Breakpoints and changes in layout remain in Lesson 3-5.</p>
+<h4 id="build">Build</h4>
+<ol>
+<li>Append these rules and save.</li>
+<li>Compare Home at a wide and a narrower window. Check the cafeteria image’s proportions.</li>
+<li>Open Visit and confirm that its textarea and other form controls remain usable.</li>
+</ol>
+<div class="code-block"><pre tabindex="0"><code class="language-css">/* Fit preserved content within its available width. */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+textarea {
+    max-width: 100%;
+}</code></pre></div>
+<h4 id="observe">Observe</h4>
+<p>The image can become narrower than its HTML width when its section is narrow, while its proportions remain unchanged. All earlier content, menu rows, labels, choices, and the static form preview remain available. Do not claim that a maximum image width alone completes responsive layout.</p>
+<p><img src="figures/052.png" alt="Fitting Images to Their Containers shown in the actual The Commons practice page"></p>
+<section class="check-block" aria-labelledby="check-5"><h4 id="check-5">Check</h4>
+<details>
+  <summary>What prevents the image from exceeding its content area? <span class="answer-toggle">Show answer</span></summary>
+  <p>The max-width: 100% declaration limits its rendered width to the available containing width.</p>
+</details>
+
+<details>
+  <summary>Why is height set to auto? <span class="answer-toggle">Show answer</span></summary>
+  <p>Automatic height lets the browser preserve the image’s proportions as its width changes.</p>
+</details>
+</section>
+<h2 id="check-your-finished-website">Check Your Finished Website</h2>
+<ol>
+<li>Open Home, Menu, and Visit at a desktop viewport. Compare the region boundaries, spacing, and final layout with the references below.</li>
+<li>Inspect the CSS against the chapter. Keep comments useful, preserve earlier rules, and correct unmatched braces or invalid declarations.</li>
+<li>Follow every page link and the hours links. Confirm that the original image, lists, and menu table still appear.</li>
+<li>Test the form labels, radio choices, checkboxes, keyboard focus, and preview using the fictional data from form-content.txt. The form still reloads a static page without processing or storing feedback.</li>
+<li>Check the edited HTML using the <a href="lesson-2-5.html#check-your-html">HTML checking procedure</a>. Correct errors. A markup check does not verify computed CSS dimensions or keyboard behavior.</li>
+</ol>
+<p>The textbook reader supports narrow screens. The practice website is still under development: a flexible image or wrapping navigation does not prove that every page layout works at every narrow width. Media queries and responsive layout changes belong to Lesson 3-5.</p>
+<h2 id="connection-to-lab-6">Connection to Lab 6</h2>
+<p>Complete Lesson 3-2 before beginning the layout assessment. Complete <span>Lab 6 — Page Layout</span> using your own completed Lab 5 The Commons website. Copy that completed work into the next lab folder, preserve earlier submissions, and add the two layout parts. Submit one published website URL through your <strong>course site</strong>.</p>
+<h2 id="further-reading">Further Reading</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Box_model">MDN: The box model</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing">MDN: box-sizing</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/max-width">MDN: max-width</a></li>
+</ul>
+<h2 id="finished-product-reference">Finished Product Reference</h2>
+<p>These images show the final saved source. Native form controls and line wrapping may vary by browser.</p>
+<h3 id="home">Home</h3>
+<p><img src="figures/049.png" alt="The Commons Home after Lesson 3-1"></p>
+<h3 id="menu">Menu</h3>
+<p><img src="figures/050.png" alt="The Commons Menu after Lesson 3-1"></p>
+<h3 id="visit--feedback">Visit &amp; Feedback</h3>
+<p><img src="figures/051.png" alt="The Commons Visit &amp; Feedback after Lesson 3-1"></p>
+<p>Find lab instructions and course files through your course site.</p></main>
+<footer class="course-footer"><nav class="book-navigation" aria-label="Chapter navigation"><a href="lesson-2-5.html" rel="prev">Previous: 2-5 Forms &amp; User Input</a><a href="index.html">Table of Contents</a><a href="lesson-3-2.html" rel="next">Next: 3-2 CSS Layout Techniques</a></nav><p>Copyright © 2026 Ethan Akarapunchai. All rights reserved. <a href="copyright-and-licensing.html">Copyright and Licensing</a></p></footer>
+</div></div>
+<dialog id="image-viewer" aria-label="Enlarged lesson screenshot"><button class="close-image" type="button">Close image</button><img alt=""></dialog><div class="sr-only" id="copy-status" role="status"></div>
+</body>
+</html>
