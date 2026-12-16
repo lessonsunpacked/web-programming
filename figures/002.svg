@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="740" viewBox="0 0 1100 740" role="img" aria-labelledby="title desc">
+<title id="title">Completed workspace organization reference</title>
+<desc id="desc">Illustration, not a screenshot. A saved webdev workspace contains one webdev repository folder. The folder contains css, lab folders, index.html, and installer files. The workspace file is saved beside the repository folder on Desktop.</desc>
+<rect width="1100" height="740" fill="#f5f7fb"/>
+<text x="42" y="52" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#16355d">Your completed workspace</text>
+<text x="42" y="82" font-family="Arial,sans-serif" font-size="17" fill="#4e6077">Illustrated reference — submit your own VS Code screenshot.</text>
+<rect x="42" y="110" width="520" height="570" rx="8" fill="#20242b"/>
+<rect x="42" y="110" width="520" height="43" rx="8" fill="#303640"/>
+<text x="62" y="138" font-family="Arial,sans-serif" font-size="17" fill="white">VS Code · Explorer</text>
+<g font-family="monospace" font-size="20" fill="#e8edf5">
+<text x="64" y="190">▾ webdev (Workspace)</text>
+<text x="86" y="232">▾ webdev</text>
+<text x="114" y="276">▸ css</text>
+<text x="114" y="317">▸ lab1-1</text>
+<text x="114" y="358">▸ lab1-2</text>
+<text x="114" y="399">▸ … other supplied folders</text>
+<text x="132" y="445">index.html</text>
+<text x="132" y="486">installer.bat</text>
+<text x="132" y="527">installer.command</text>
+<text x="132" y="568">LICENSE.txt</text>
+<text x="132" y="609">README.md</text>
+</g>
+<g font-family="Arial,sans-serif" fill="#16355d">
+<text x="615" y="183" font-size="21" font-weight="bold">Saved workspace label</text>
+<text x="615" y="213" font-size="18">This is not another folder.</text>
+<text x="615" y="282" font-size="21" font-weight="bold">Your repository folder</text>
+<text x="615" y="312" font-size="18">Its files appear directly below it.</text>
+<text x="615" y="402" font-size="21" font-weight="bold">On your computer</text>
+</g>
+<g font-family="monospace" font-size="18" fill="#233a54">
+<text x="615" y="445">Desktop/</text>
+<text x="636" y="481">├── webdev.code-workspace</text>
+<text x="636" y="517">└── webdev/</text>
+<text x="678" y="553">├── index.html</text>
+<text x="678" y="589">└── … course files</text>
+</g>
+<path d="M550 184 H590" stroke="#6698d1" stroke-width="2"/>
+<path d="M550 232 H580 V277 H590" fill="none" stroke="#6698d1" stroke-width="2"/>
+<text x="615" y="647" font-family="Arial,sans-serif" font-size="18" fill="#4e6077">One repository folder: Desktop/webdev/</text>
+</svg>
